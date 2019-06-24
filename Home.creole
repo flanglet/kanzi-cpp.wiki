@@ -1,0 +1,68 @@
+== Package hierarchy ==
+
+kanzi
+    * app
+    * bitstream
+    * entropy
+    * function
+    * io
+    * test
+    * transform
+    * util
+    * util/hash
+    * util/sort
+
+== Code Example ==
+
+Here is how to compress/decompress a block to/from a file using RLT+TEXT as transform, Huffman as entropy codec, using a block size of 1 MB, 4 jobs and a checksum:
+
+{{{
+#include <fstream>
+#include <iostream>
+#include "types.hpp"
+#include "InputStream.hpp"
+#include "OutputStream.hpp"
+#include "io/CompressedInputStream.hpp"
+#include "io/CompressedOutputStream.hpp"
+
+
+uint64 Compress(byte block[], uint length) {
+	// Create an OutputStream
+	OutputStream* os = new ofstream("compressed.knz", ofstream::out | ofstream::binary);
+
+	// Create a CompressedOutputStream
+	CompressedOutputStream* cos = new CompressedOutputStream(*os, "HUFFMAN", "RLT+TEXT", 1024 * 1024, 4, true);
+
+	// Compress block
+	cos->write((const char*) block, length);
+
+	// Close CompressedOutputStream
+	cos->close();
+	
+	// Get number of bytes written
+	uint64 written = cos->getWritten();
+	delete cos;
+	delete os;
+	return written;
+}
+
+uint64 Decompress(byte block[], uint length) {
+	// Create an InputStream
+	InputStream* is = ifstream("compressed.knz", ifstream::in | ifstream::binary);
+
+	// Create a CompressedInputStream
+	CompressedInputStream* cis = new CompressedInputStream(*is, 4);
+
+	// Decompress block
+	cis->read((char*) block, length);    
+
+	// Close CompressedInputStream
+	cis->close();
+
+	// Get number of bytes read
+	uint64 read = cis->getRead();
+	delete cis;
+	delete is;
+	return read;
+}
+}}}
