@@ -17,7 +17,7 @@ kanzi
 
 * BWT: Burrows Wheeler Transform (https://en.wikipedia.org/wiki/Burrows-Wheeler_transform)
      is a transform that reorders symbols in a (reversible) way that is more amenable to entropy coding.
-     This implemenation uses a linear time foward transform and parallel inverse tranform.
+     This implementation uses a linear time foward transform and parallel inverse tranform.
    
 * BWTS: Burrows Wheeler Transform by Scott is a bijective variant of the BWT (slower).
 
