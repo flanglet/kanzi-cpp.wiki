@@ -9,10 +9,19 @@ kanzi
     * test -> [entropy, transform, bitstream, util]
     * transform -> [ ]
     * util -> [ ]
-    * util/hash -> [ ]
 
+Description:
+                  
+  * kanzi: definitions of common classes and interfaces
+  * app: contains the main applications (block compressor and decompressor)
+  * bitstream: utilities to manipulate a stream of data at the bit level
+  * entropy: implementation of several common entropy codecs
+  * io: implementation of std::istream and std::ostream with block codec
+  * test: contains many classes to test the utility classes
+  * transform: implementation of common transforms        
+  * util: implementation of the xxHash32 and xxHash64 hash functions
 
-=== Available transforms ===
+== Available transforms ==
 
 * BWT: Burrows Wheeler Transform (https://en.wikipedia.org/wiki/Burrows-Wheeler_transform)
      is a transform that reorders symbols in a (reversible) way that is more amenable to entropy coding.
