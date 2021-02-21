@@ -1,16 +1,15 @@
 == Package hierarchy ==
 
 kanzi
-    * app
-    * bitstream
-    * entropy
-    * function
-    * io
-    * test
-    * transform
-    * util
-    * util/hash
-    * util/sort
+    * app -> [io, transform] 
+    * benchmark -> [entropy, transform, bitstream, util/hash]
+    * bitstream -> [ ]
+    * entropy -> [ ]
+    * io -> [entropy, transform, bitstream, util/hash]
+    * test -> [entropy, transform, bitstream, util]
+    * transform -> [ ]
+    * util -> [ ]
+    * util/hash -> [ ]
 
 
 === Available transforms ===
