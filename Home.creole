@@ -26,7 +26,7 @@ Do a dry-run compression of foo.txt using block of 4 MB and the level 4 with a v
 
 {{{kanzi -c -i foo.txt -f -t BWT+MTFT+ZRLT -b 4m -e FPAQ -v 3 -j 4}}} 
 
-Compress foo.txt to foo.txt.knz and overwritethe output file if it already exists.
+Compress foo.txt to foo.txt.knz and overwrite the output file if it already exists.
 Use the Burrows-Wheeler, Move-to-front and Zero Run Length transforms followed by the FPAQ entropy codec.
 Use 4 jobs to compress the file.
 
