@@ -16,6 +16,8 @@ Instead of a specific compression level, one can specify the transforms and entr
 
 See the help pages for the list of transforms and entropy codecs available.
 
+The order of the parameters on the command line does not matter.
+
 Examples:
 
 {{{kanzi -c -i foo.txt -o none -b 4m -l 4 -v 3}}}
