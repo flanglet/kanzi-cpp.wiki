@@ -1,0 +1,110 @@
+== Code Example ==
+
+Here is how to compress/decompress a block to/from a file using RLT+TEXT as transform, Huffman as entropy codec, using a block size of 1 MB, 4 jobs and a checksum:
+
+{{{
+#include <fstream>
+#include <iostream>
+#include "types.hpp"
+#include "InputStream.hpp"
+#include "OutputStream.hpp"
+#include "io/CompressedInputStream.hpp"
+#include "io/CompressedOutputStream.hpp"
+
+
+uint64 Compress(byte block[], uint length) {
+	// Create an OutputStream
+	OutputStream* os = new ofstream("compressed.knz", ofstream::out | ofstream::binary);
+
+	// Create a CompressedOutputStream
+	CompressedOutputStream* cos = new CompressedOutputStream(*os, "HUFFMAN", "RLT+TEXT", 1024 * 1024, 4, true);
+
+	// Compress block
+	cos->write((const char*) block, length);
+
+	// Close CompressedOutputStream
+	cos->close();
+	
+	// Get number of bytes written
+	uint64 written = cos->getWritten();
+	delete cos;
+	delete os;
+	return written;
+}
+
+uint64 Decompress(byte block[], uint length) {
+	// Create an InputStream
+	InputStream* is = ifstream("compressed.knz", ifstream::in | ifstream::binary);
+
+	// Create a CompressedInputStream
+	CompressedInputStream* cis = new CompressedInputStream(*is, 4);
+
+	// Decompress block
+	cis->read((char*) block, length);    
+
+	// Close CompressedInputStream
+	cis->close();
+
+	// Get number of bytes read
+	uint64 read = cis->getRead();
+	delete cis;
+	delete is;
+	return read;
+}
+}}}
+
+== Implementing a new transform ==
+
+Here is how to implement and add a new transform to kanzi.
+
+* Step 1: write the transform code
+
+For example:
+{{{
+#include "../Context.hpp"
+#include "../Transform.hpp"
+
+   class SuperDuperTransform : public Transform<byte> 
+   {
+   public:
+       SuperDuperTransform() {}
+       SuperDuperTransform(Context&) {}
+       ~SuperDuperTransform() {}
+
+       bool forward(SliceArray<byte>& input, SliceArray<byte>& output, int length) THROW { return true; }
+
+       bool inverse(SliceArray<byte>& input, SliceArray<byte>& output, int length) THROW { return true; }
+
+       int getMaxEncodedLength(int inputLen) const { return inputLen; }
+   };
+
+}}}
+
+Always provide a constructor with a Context: the context contains all the application wide information (such as block size, number of jobs, input & output names, etc ...). Always inherit from Transform<T> and respect the number of jobs provided in the context.
+Implement forward and inverse methods as well as getMaxEncodedLength(int). Do not write to stdio or stderr.
+Be aware that your code must be multi-thread safe.
+
+* Step 2: Register transform in tranform/TransformFactory.hpp
+  
+Add the type, say 
+{{{
+ static const uint64 SUPERDUPER_TYPE = 63; 
+}}}
+
+Update the following methods:
+Let us say you use the name "SUPERDUPER" for the transform.
+{{{
+ template <class T> uint64 TransformFactory<T>::getTypeToken(const char* tName) THROW
+ template <class T> TransformSequence<T>* TransformFactory<T>::newTransform(Context& ctx, uint64 functionType) THROW
+ template <class T> Transform<T>* TransformFactory<T>::newToken(Context& ctx, uint64 functionType) THROW
+ template <class T> const char* TransformFactory<T>::getNameToken(uint64 functionType) THROW
+}}}
+
+* step 3: Update the help message in app/Kanzi.cpp
+
+In Kanzi::printHelp, add the SUPERDUPER transform to the list in the -t option section.
+
+* This is it. For example, run 
+{{{
+kanzi -i foo.txt -f -t SUPERDUPER -b 1m -e none
+}}}
