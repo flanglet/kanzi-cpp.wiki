@@ -84,7 +84,7 @@ Always provide a constructor with a Context: the context contains all the applic
 Implement forward and inverse methods as well as getMaxEncodedLength(int). Do not write to stdio or stderr.
 Be aware that your code must be multi-thread safe.
 
-* Step 2: Register transform in tranform/TransformFactory.hpp
+* Step 2: Register the transform in tranform/TransformFactory.hpp
   
 Add the type, say 
 {{{
@@ -106,5 +106,5 @@ In Kanzi::printHelp, add the SUPERDUPER transform to the list in the -t option s
 
 * This is it. For example, run 
 {{{
-kanzi -i foo.txt -f -t SUPERDUPER -b 1m -e none
+kanzi -i foo.txt -f -t SUPERDUPER -e none
 }}}
