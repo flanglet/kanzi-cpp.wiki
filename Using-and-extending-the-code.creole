@@ -91,11 +91,10 @@ Add the type, say
  static const uint64 SUPERDUPER_TYPE = 63; 
 }}}
 
-Update the following methods:
 Let us say you use the name "SUPERDUPER" for the transform.
+Update the following methods:
 {{{
  template <class T> uint64 TransformFactory<T>::getTypeToken(const char* tName) THROW
- template <class T> TransformSequence<T>* TransformFactory<T>::newTransform(Context& ctx, uint64 functionType) THROW
  template <class T> Transform<T>* TransformFactory<T>::newToken(Context& ctx, uint64 functionType) THROW
  template <class T> const char* TransformFactory<T>::getNameToken(uint64 functionType) THROW
 }}}
