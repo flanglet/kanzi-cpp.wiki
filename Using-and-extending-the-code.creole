@@ -71,9 +71,32 @@ For example:
        SuperDuperTransform(Context&) {}
        ~SuperDuperTransform() {}
 
-       bool forward(SliceArray<byte>& input, SliceArray<byte>& output, int length) THROW { return true; }
+       bool forward(SliceArray<byte>& input, SliceArray<byte>& output, int length) THROW { 
+             if (output._length - output._index < getMaxEncodedLength(length))
+                  return false;
 
-       bool inverse(SliceArray<byte>& input, SliceArray<byte>& output, int length) THROW { return true; }
+             byte* src = &input._array[input._index];
+             byte* dst = &output._array[output._index];
+
+             for (int i = 0; i < length; i++)
+                 dst[i] = src[i] ^ byte(0xFF);
+
+             input._index += length;
+             output._index += length;
+             return true; 
+       }
+
+       bool inverse(SliceArray<byte>& input, SliceArray<byte>& output, int length) THROW { 
+             byte* src = &input._array[input._index];
+             byte* dst = &output._array[output._index];
+
+             for (int i = 0; i < length; i++)
+                 dst[i] = src[i] ^ byte(0xFF);
+
+             input._index += length;
+             output._index += length;
+             return true; 
+       }
 
        int getMaxEncodedLength(int inputLen) const { return inputLen; }
    };
