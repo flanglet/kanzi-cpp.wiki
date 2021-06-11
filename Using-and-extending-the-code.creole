@@ -128,5 +128,5 @@ In Kanzi::printHelp, add the SUPERDUPER transform to the list in the -t option s
 
 * This is it. For example, run 
 {{{
-kanzi -i foo.txt -f -t SUPERDUPER -e none
+kanzi -i foo.txt -f -t SUPERDUPER -e none -j 2 -v 4
 }}}
