@@ -1,4 +1,4 @@
-== Code Example ==
+== Compressing/Decompressing data ==
 
 Here is how to compress/decompress a block to/from a file using RLT+TEXT as transform, Huffman as entropy codec, using a block size of 1 MB, 4 jobs and a checksum:
 
