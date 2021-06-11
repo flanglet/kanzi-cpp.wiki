@@ -72,6 +72,7 @@ For example:
        ~SuperDuperTransform() {}
 
        bool forward(SliceArray<byte>& input, SliceArray<byte>& output, int length) THROW { 
+             // Ensure enough room in the destination buffer
              if (output._length - output._index < getMaxEncodedLength(length))
                   return false;
 
