@@ -123,7 +123,7 @@ Update the following methods:
  template <class T> const char* TransformFactory<T>::getNameToken(uint64 functionType) THROW
 }}}
 
-* step 3: Update the help message in app/Kanzi.cpp
+* Step 3: Update the help message in app/Kanzi.cpp
 
 In Kanzi::printHelp, add the SUPERDUPER transform to the list in the -t option section.
 
