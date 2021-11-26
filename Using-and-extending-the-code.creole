@@ -3,7 +3,8 @@
 Here is how to compress/decompress a block to/from a file using RLT+TEXT as transform, Huffman as entropy codec, using a block size of 1 MB, 4 jobs and a checksum.
 
 Just create a CompressedOutputStream/CompressedInputStream to write/read compressed data. 
-Notice that CompressedOutputStream is a std::ostream and CompressedInputStream std::istream, so most operations on streams work as usual.
+
+Notice that CompressedOutputStream is a std::ostream and is a CompressedInputStream std::istream, so most operations on streams work as usual.
 
 {{{
 #include <fstream>
