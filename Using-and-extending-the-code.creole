@@ -1,4 +1,4 @@
-== Compressing/Decompressing data ==
+== Compressing/Decompressing data (C++) ==
 
 Here is how to compress/decompress a block to/from a file using RLT+TEXT as transform, Huffman as entropy codec, using a block size of 1 MB, 4 jobs and a checksum.
 
@@ -21,7 +21,7 @@ uint64 Compress(byte block[], uint length) {
 	OutputStream* os = new ofstream("compressed.knz", ofstream::out | ofstream::binary);
 
 	// Create a CompressedOutputStream
-	CompressedOutputStream* cos = new CompressedOutputStream(*os, "HUFFMAN", "RLT+TEXT", 1024 * 1024, 4, true);
+	CompressedOutputStream* cos = new CompressedOutputStream(*os, "HUFFMAN", "RLT+TEXT", 1024 * 1024, true, 4);
 
 	// Compress block
 	cos->write((const char*) block, length);
@@ -55,6 +55,108 @@ uint64 Decompress(byte block[], uint length) {
 	delete is;
 	return read;
 }
+}}}
+
+== Compressing/Decompressing data (C) ==
+
+Kanzi exposes a C API (see api/libapi.hpp) and can be built as a static (.a) or a dynamic library (.so/.dll).
+
+Below is an example of a C program compressing and decompressing data using the C API.
+
+{{{
+
+/* EG. gcc testAPI.c -o r:\testAPI.exe -lkanzi */
+/* EG. gcc testAPI.c -o testAPI -lkanzi */
+
+#include "api/libapi.hpp"
+#include <stdlib.h>
+
+int testDecompress()
+{
+    const int blkSize = 4 * 1024 * 1024;
+    struct dData dd = { blkSize, 1 };
+    FILE* in = fopen("/tmp/enwik8.knz", "rb");
+    FILE* out = fopen("/tmp/enwik8.knz.bak", "wb");
+    struct dContext* ctx;
+    int res = 0;
+
+    if ((res = initDecompressor(&dd, in, &ctx)) != 0)
+        return res;
+
+    int r = 0, w = 0, inSize = 0, outSize = 0;
+    BYTE* dst = (BYTE*)malloc(blkSize);
+
+    do {
+        w = blkSize;
+        res = decompress(ctx, dst, &r, &w);
+
+        if ((w = fwrite(dst, 1, w, out)) == 0)
+            break;
+
+        inSize += r;
+        outSize += w;
+    } while (res == 0);
+
+    if ((res = disposeDecompressor(ctx, &r)) != 0)
+        return res;
+
+    inSize += r;
+    printf("Size before decompression: %i bytes(s)\n", inSize);
+    printf("Size after decompression:  %i bytes(s)\n", outSize);
+    fclose(in);
+    fclose(out);
+    free(dst);
+    return res;
+}
+
+int testCompress()
+{
+    const int blkSize = 4 * 1024 * 1024;
+    struct cData cd = { "BWT+RANK+MTFT", "FPAQ", blkSize, 1, 4 };
+    FILE* in = fopen("/tmp/enwik8", "rb");
+    FILE* out = fopen("/tmp/enwik8.knz", "wb");
+    struct cContext* ctx;
+    int res = 0;
+
+    if ((res = initCompressor(&cd, out, &ctx)) != 0)
+        return res;
+
+    int r = 0, w = 0, inSize = 0, outSize = 0;
+    BYTE* src = (BYTE*)malloc(blkSize);
+
+    while ((r = fread(src, 1, blkSize, in)) != 0) {
+        if ((res = compress(ctx, src, &r, &w)) != 0)
+            return res;
+
+        inSize += r;
+        outSize += w;
+    }
+
+    if ((res = disposeCompressor(ctx, &w)) != 0)
+        return res;
+
+    outSize += w;
+    printf("Size before compression: %i bytes(s)\n", inSize);
+    printf("Size after compression:  %i bytes(s)\n", outSize);
+    fclose(in);
+    fclose(out);
+    free(src);
+    return res;
+}
+
+int main(int argc, const char** argv)
+{
+    int res;
+
+    if ((res = testCompress()) != 0)
+        return res;
+
+    if ((res = testDecompress()) != 0)
+        return res;
+
+    return 0;
+}
+
 }}}
 
 == Implementing a new transform ==
