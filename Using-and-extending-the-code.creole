@@ -97,10 +97,9 @@ int testDecompress()
         outSize += w;
     } while (res == 0);
 
-    if ((res = disposeDecompressor(ctx, &r)) != 0)
+    if ((res = disposeDecompressor(ctx)) != 0)
         return res;
 
-    inSize += r;
     printf("Size before decompression: %i bytes(s)\n", inSize);
     printf("Size after decompression:  %i bytes(s)\n", outSize);
     fclose(in);
