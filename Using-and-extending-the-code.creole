@@ -16,45 +16,62 @@ Notice that CompressedOutputStream is a std::ostream and is a CompressedInputStr
 #include "io/CompressedOutputStream.hpp"
 
 
-uint64 Compress(byte block[], uint length) {
-	// Create an OutputStream
-	OutputStream* os = new ofstream("compressed.knz", ofstream::out | ofstream::binary);
+using namespace kanzi;
+using namespace std;
 
-	// Create a CompressedOutputStream
-	CompressedOutputStream* cos = new CompressedOutputStream(*os, "HUFFMAN", "RLT+TEXT", 1024 * 1024, true, 4);
+uint64 testCompress(byte block[], uint length) {
+        // Create an OutputStream
+        OutputStream* os = new ofstream("compressed.knz", ofstream::out | ofstream::binary);
 
-	// Compress block
-	cos->write((const char*) block, length);
+        // Create a CompressedOutputStream
+        CompressedOutputStream cos(*os, "HUFFMAN", "RLT+TEXT", 1024 * 1024, true, 4);
 
-	// Close CompressedOutputStream
-	cos->close();
-	
-	// Get number of bytes written
-	uint64 written = cos->getWritten();
-	delete cos;
-	delete os;
-	return written;
+        // Compress block
+        cos.write((const char*) block, length);
+
+        // Close CompressedOutputStream
+        cos.close();
+
+        // Get number of bytes written
+        uint64 written = cos.getWritten();
+        delete os;
+        return written;
 }
 
-uint64 Decompress(byte block[], uint length) {
-	// Create an InputStream
-	InputStream* is = ifstream("compressed.knz", ifstream::in | ifstream::binary);
+uint64 testDecompress(byte block[], uint length) {
+        // Create an InputStream
+        InputStream* is = new ifstream("compressed.knz", ifstream::in | ifstream::binary);
 
-	// Create a CompressedInputStream
-	CompressedInputStream* cis = new CompressedInputStream(*is, 4);
+        // Create a CompressedInputStream
+        CompressedInputStream cis(*is, 4);
 
-	// Decompress block
-	cis->read((char*) block, length);    
+        // Decompress block
+        cis.read((char*) block, length);
 
-	// Close CompressedInputStream
-	cis->close();
+        // Close CompressedInputStream
+        cis.close();
 
-	// Get number of bytes read
-	uint64 read = cis->getRead();
-	delete cis;
-	delete is;
-	return read;
+        // Get number of bytes read
+        uint64 read = cis.getRead();
+        delete is;
+        return read;
 }
+
+
+int main(int argc, const char** argv)
+{
+    uint64 res;
+    byte block[65536];
+
+    if ((res = testCompress(block, 65536)) != 0)
+        return res;
+
+    if ((res = testDecompress(block, 65536)) != 0)
+        return res;
+
+    return 0;
+}
+
 }}}
 
 == Compressing/Decompressing data (C) ==
