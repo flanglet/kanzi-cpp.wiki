@@ -4,9 +4,9 @@ Here is how to compress/decompress a block to/from a file using RLT+TEXT as tran
 
 Just create a CompressedOutputStream/CompressedInputStream to write/read compressed data. 
 
-Notice that CompressedOutputStream is a std::ostream and is a CompressedInputStream std::istream, so most operations on streams work as usual.
+Notice that CompressedOutputStream is a std::ostream and CompressedInputStream is a std::istream, so most operations on streams work as usual.
 
-{{{
+```cpp
 #include <fstream>
 #include <iostream>
 #include "types.hpp"
@@ -71,8 +71,7 @@ int main(int argc, const char** argv)
 
     return 0;
 }
-
-}}}
+```
 
 == Compressing/Decompressing data (C) ==
 
@@ -80,8 +79,7 @@ Kanzi exposes a C API (see api/libapi.hpp) and can be built as a static (.a) or 
 
 Below is an example of a C program compressing and decompressing data using the C API.
 
-{{{
-
+```cpp
 /* EG. gcc testAPI.c -o r:\testAPI.exe -lkanzi */
 /* EG. gcc testAPI.c -o testAPI -lkanzi */
 
@@ -172,8 +170,7 @@ int main(int argc, const char** argv)
 
     return 0;
 }
-
-}}}
+```
 
 == Implementing a new transform ==
 
@@ -182,7 +179,7 @@ Here is how to implement and add a new transform to kanzi.
 * Step 1: write the transform code
 
 For example:
-{{{
+```cpp
 #include "../Context.hpp"
 #include "../Transform.hpp"
 
@@ -223,27 +220,26 @@ For example:
 
        int getMaxEncodedLength(int inputLen) const { return inputLen; }
    };
+```
 
-}}}
-
-Always provide a constructor with a Context: the context contains all the application wide information (such as block size, number of jobs, input & output names, etc ...). Always inherit from Transform<T> and respect the number of jobs provided in the context.
+Always provide a constructor with a Context: the context contains all the application wide information (such as block size, number of jobs, input & output names, etc ...). Always inherit from Transform<T> and respect the maximum number of jobs provided in the context.
 Implement forward and inverse methods as well as getMaxEncodedLength(int). Do not write to stdio or stderr.
 Be aware that your code must be multi-thread safe.
 
 * Step 2: Register the transform in transform/TransformFactory.hpp
   
 Add the type, say 
-{{{
+```cpp
  static const uint64 SUPERDUPER_TYPE = 63; 
-}}}
+```
 
 Let us say you use the name "SUPERDUPER" for the transform.
 Update the following methods:
-{{{
+```cpp
  template <class T> uint64 TransformFactory<T>::getTypeToken(const char* tName) THROW
  template <class T> Transform<T>* TransformFactory<T>::newToken(Context& ctx, uint64 functionType) THROW
  template <class T> const char* TransformFactory<T>::getNameToken(uint64 functionType) THROW
-}}}
+```
 
 * Step 3: Update the help message in app/Kanzi.cpp
 
@@ -252,6 +248,6 @@ In Kanzi::printHelp, add the SUPERDUPER transform to the list in the -t option s
 * Step 4: Update the makefile and rebuild the binary
 
 * This is it. For example, run 
-{{{
+```cpp
 kanzi -i foo.txt -f -t SUPERDUPER -e none -j 2 -v 4
-}}}
+```
