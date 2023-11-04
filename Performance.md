@@ -33,7 +33,11 @@ brotli 1.0.9 -9          6.61 MB/s   400 MB/s    29468806  29.47 /home/ubuntu/en
 lzma 19.00 -3            15.2 MB/s  64.5 MB/s    32646159  32.65 /home/ubuntu/enwik8
 lzma 19.00 -5            1.57 MB/s  86.4 MB/s    25894396  25.89 /home/ubuntu/enwik8
 lzma 19.00 -9            1.25 MB/s  85.7 MB/s    24857728  24.86 /home/ubuntu/enwik8
+```
 
+## UTF
+
+```
 Compressor name         Compress. Decompress. Compr. size  Ratio Filename
 memcpy                  18188 MB/s 18257 MB/s   100000000 100.00 /tmp/zhwiki100.xml
 kanzi 2.2 -1              708 MB/s  2780 MB/s    44764880  44.76 /tmp/zhwiki100.xml
@@ -58,6 +62,30 @@ brotli 1.0.9 -9          6.76 MB/s   354 MB/s    30341839  30.34 /tmp/zhwiki100.
 lzma 19.00 -3            16.7 MB/s  63.1 MB/s    33001562  33.00 /tmp/zhwiki100.xml
 lzma 19.00 -5            2.09 MB/s  79.4 MB/s    26692689  26.69 /tmp/zhwiki100.xml
 lzma 19.00 -9            1.59 MB/s  80.0 MB/s    25500140  25.50 /tmp/zhwiki100.xml
+
+
+Compressor name         Compress. Decompress. Compr. size  Ratio Filename
+memcpy                  18210 MB/s 17989 MB/s   528742400 100.00 /tmp/bible-corpus-1.2.1.tar
+kanzi 2.2 -1             1239 MB/s  4202 MB/s   133757338  25.30 /tmp/bible-corpus-1.2.1.tar
+kanzi 2.2 -2             1240 MB/s  3347 MB/s   115033405  21.76 /tmp/bible-corpus-1.2.1.tar
+kanzi 2.2 -3              770 MB/s  1864 MB/s   106966520  20.23 /tmp/bible-corpus-1.2.1.tar
+kanzi 2.2 -4              563 MB/s  1360 MB/s    95689844  18.10 /tmp/bible-corpus-1.2.1.tar
+kanzi 2.2 -5              227 MB/s   490 MB/s    73801235  13.96 /tmp/bible-corpus-1.2.1.tar
+kanzi 2.2 -6              184 MB/s   345 MB/s    68119742  12.88 /tmp/bible-corpus-1.2.1.tar
+kanzi 2.2 -7              118 MB/s   189 MB/s    66342599  12.55 /tmp/bible-corpus-1.2.1.tar
+kanzi 2.2 -8             42.8 MB/s  41.5 MB/s    66251847  12.53 /tmp/bible-corpus-1.2.1.tar
+kanzi 2.2 -9             25.7 MB/s  25.8 MB/s    63386178  11.99 /tmp/bible-corpus-1.2.1.tar
+zstd 1.5.5 -1             338 MB/s  1246 MB/s   126995871  24.02 /tmp/bible-corpus-1.2.1.tar
+zstd 1.5.5 -3             264 MB/s  1181 MB/s   116376646  22.01 /tmp/bible-corpus-1.2.1.tar
+zstd 1.5.5 -5             117 MB/s  1182 MB/s   109023472  20.62 /tmp/bible-corpus-1.2.1.tar
+zstd 1.5.5 -7            68.4 MB/s  1317 MB/s   101285389  19.16 /tmp/bible-corpus-1.2.1.tar
+zstd 1.5.5 -11           25.6 MB/s  1401 MB/s    95503597  18.06 /tmp/bible-corpus-1.2.1.tar
+zstd 1.5.5 -15           5.87 MB/s  1451 MB/s    90910178  17.19 /tmp/bible-corpus-1.2.1.tar
+brotli 1.0.9 -1           244 MB/s   444 MB/s   132132275  24.99 /tmp/bible-corpus-1.2.1.tar
+brotli 1.0.9 -5          44.4 MB/s   614 MB/s   100770998  19.06 /tmp/bible-corpus-1.2.1.tar
+brotli 1.0.9 -9          10.8 MB/s   678 MB/s    91927177  17.39 /tmp/bible-corpus-1.2.1.tar
+lzma 19.00 -3            24.4 MB/s  99.3 MB/s   105331038  19.92 /tmp/bible-corpus-1.2.1.tar
+lzma 19.00 -5            3.07 MB/s   131 MB/s    85444814  16.16 /tmp/bible-corpus-1.2.1.tar
 ```
 
 ## Multimedia
