@@ -43,7 +43,7 @@ kanzi
     * entropy -> [ ]
     * io -> [entropy, transform, bitstream, util/hash]
     * test -> [entropy, transform, bitstream, util]
-    * transform -> [ entropy, bitstream ]
+    * transform -> [entropy, bitstream]
     * util -> [ ]
 
 Description:
