@@ -61,9 +61,15 @@ uint64 testDecompress(byte block[], uint length) {
 int main(int argc, const char** argv)
 {
     byte block[65536];
-    uint64 c = testCompress(block, 65536);
-    cout << "Block compressed from 65536 bytes to " << c << " bytes" << endl; 
-    testDecompress(block, 65536);
+    FILE* in = fopen("/tmp/enwik8", "rb");
+    const int sz = fread(block, 1, 65536, in);
+
+    if (sz > 0) {
+       uint64 c = testCompress(block, sz);
+       cout << "Block compressed from " << r << " bytes to " << c << " bytes" << endl; 
+       testDecompress(block, sz);
+    }
+
     return 0;
 }
 ```
