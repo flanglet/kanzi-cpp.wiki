@@ -160,7 +160,7 @@ EG. kanzi --decompress --input=foo.knz --force --verbose=2 --jobs=2
      the offset is not even emitted). It is pretty weak (but fast) and usually used prior to a BWT to remove
      some redundancy and speed up coding.
 
-* MM: Fixed Shift Delta is a fast transform that removes redundancy in correlated channels in some multimedia 
+* MM: Multimedia transform is a fast transform that removes redundancy in correlated channels in some multimedia 
      files (EG. wav, pnm).
 
 * UTF: a fast transform replacing UTF-8 codewords with aliases based on frequencies.
