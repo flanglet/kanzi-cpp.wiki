@@ -60,15 +60,10 @@ uint64 testDecompress(byte block[], uint length) {
 
 int main(int argc, const char** argv)
 {
-    uint64 res;
     byte block[65536];
-
-    if ((res = testCompress(block, 65536)) != 0)
-        return res;
-
-    if ((res = testDecompress(block, 65536)) != 0)
-        return res;
-
+    uint64 c = testCompress(block, 65536);
+    cout << "Block compressed from 65536 bytes to " << c << " bytes" << endl; 
+    testDecompress(block, 65536);
     return 0;
 }
 ```
