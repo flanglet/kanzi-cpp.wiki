@@ -48,8 +48,8 @@ kanzi -c -f -l 2 < /tmp/enwik8 > /tmp/enwik8.knz
 If -i is absent from the command line, the data is assumed to come from STDIN and go to STDOUT.
 Another example (processing a 0 length file !):  
 ```
-cat /proc/stat  | kanzi  -c -i stdin -l 0 -o /tmp/stat.knz 
-kanzi  -d -i /tmp/stat.knz
+cat /proc/stat  | kanzi -c -i stdin -l 0 -o /tmp/stat.knz 
+kanzi -d -i /tmp/stat.knz -o stdout
 ```
 
 
@@ -58,7 +58,7 @@ kanzi  -d -i /tmp/stat.knz
 Yes, it is possible to decompress only one or a sequence of consecutive blocks by using the --from and --to options during decompression.
 
 ```
-kanzi  -d -i /tmp/book1.knz -v 4 -f
+kanzi -d -i /tmp/book1.knz -v 4 -f
 
 Block 1: 34451 => 36530 [0 ms] => 65536 [0 ms]
 Block 2: 33295 => 35330 [0 ms] => 65536 [0 ms]
@@ -79,7 +79,7 @@ Output size:       768771
 Throughput (KB/s): 750752
 
 
-kanzi  -d -i /tmp/book1.knz -v 4 -f  --from=4 --to=10
+kanzi -d -i /tmp/book1.knz -v 4 -f  --from=4 --to=10
 
 Block 4: 33555 => 35502 [0 ms] => 65536 [0 ms]
 Block 5: 34057 => 36065 [0 ms] => 65536 [0 ms]
