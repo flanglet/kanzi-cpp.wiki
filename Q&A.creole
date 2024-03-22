@@ -53,6 +53,7 @@ cat /proc/stat  | kanzi -c -i stdin -l 0 -o /tmp/stat.knz
 kanzi -d -i /tmp/stat.knz -o stdout
 ```
 
+Notice that, during compression, kanzi uses the size of the input file (when it is available) to provide a hint in the bitstream that the decompressor can use to optimize the amount of resources to allocate. Thus, providing -i and -o is recommended over redirection for performance.
 
 == Does kanzi produce a seekable stream ? ==
 
