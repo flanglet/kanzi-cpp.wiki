@@ -29,6 +29,7 @@ EB. -i c:\users\programs\. on Windows
 == When processing a folder, can kanzi avoid processing link files or dot files ? ==
 
 Yes, to avoid processing link files, add this option to the command line --no-link
+
 To avoid processing dt files, add this option to the command line --no-dot-file
 
 
@@ -46,7 +47,7 @@ kanzi -c -f -l 2 < /tmp/enwik8 > /tmp/enwik8.knz
 ```
 
 If -i is absent from the command line, the data is assumed to come from STDIN and go to STDOUT.
-Another example (processing a 0 length file !):  
+Another example (processing a 0 length pseudo-file !):  
 ```
 cat /proc/stat  | kanzi -c -i stdin -l 0 -o /tmp/stat.knz 
 kanzi -d -i /tmp/stat.knz -o stdout
@@ -94,6 +95,9 @@ Output size:       393216
 Throughput (KB/s): 384000
 ```
 
+== Will kanzi bitstream be backward compatible in future releases ? ==
+
+Yes, the bitstream version is part of the bitstream header and will be used during decompression to ensure that old version can be decompressed.
 
 
 
