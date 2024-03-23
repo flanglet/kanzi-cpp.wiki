@@ -30,7 +30,7 @@ EB. -i c:\users\programs\. on Windows
 
 Yes, to avoid processing link files, add this option to the command line --no-link
 
-To avoid processing dt files, add this option to the command line --no-dot-file
+To avoid processing dot files, add this option to the command line --no-dot-file
 
 
 == Does kanzi support pipes and input/output redirection ? ==
