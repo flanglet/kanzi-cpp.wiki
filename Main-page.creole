@@ -65,7 +65,7 @@ Usage
 {{{
 kanzi -h
 
-Kanzi 2.2 (c) Frederic Langlet
+Kanzi 2.3 (c) Frederic Langlet
 
 Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
          Neal Burns, Fabian Giesen, Jarek Duda, Ilya Grebnov
@@ -82,15 +82,16 @@ Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
    -i, --input=<inputName>
         mandatory name of the input file or directory or 'stdin'
         When the source is a directory, all files in it will be processed.
-        Provide \. at the end of the directory name to avoid recursion
-        (EG: myDir\. => no recursion)
+        Provide /. at the end of the directory name to avoid recursion
+        (EG: myDir/. => no recursion)
 
    -o, --output=<outputName>
         optional name of the output file or 'none' or 'stdout'.
 
    -j, --jobs=<jobs>
         maximum number of jobs the program may start concurrently
-        (default is half of available cores, maximum is 64).
+        If 0 is provided, use all available cores (maximum is 64).
+        (default is half of available cores).
 
    -v, --verbose=<level>
         0=silent, 1=default, 2=display details, 3=display configuration,
@@ -101,6 +102,9 @@ Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
    -f, --force
         overwrite the output file if it already exists
 
+   --rm
+        remove the input file after successful compression
+
 
 EG. kanzi -c -i foo.txt -o none -b 4m -l 4 -v 3
 
@@ -108,7 +112,6 @@ EG. kanzi -c -i foo.txt -f -t BWT+MTFT+ZRLT -b 4m -e FPAQ -j 4
 
 EG. kanzi --compress --input=foo.txt --output=foo.knz --force
           --transform=BWT+MTFT+ZRLT --block=4m --entropy=FPAQ --jobs=4
-
 
 EG. kanzi -d -i foo.knz -f -v 2 -j 2
 
@@ -207,19 +210,20 @@ Several entropy codecs have been implemented (sorted by increasing compression):
 
 == Bitstream format ==
 
-stream header (16 bytes, once at the beginning of the stream)
+stream header (once at the beginning of the stream)
 
-| bits | optional? | role                  | value        | comment                                    |
-| 32   | no        | magic number          | 0x4B414E5A   | 'KANZ'                                     |
-|  4   | no        | bit stream version    | 4            |                                            |
-|  1   | no        | block checksum ?      | 0 or 1       |                                            |
-|  5   | no        | entropy               | see table    | one among 32                               |
-| 48   | no        | transforms (8*6 bits) | see table    | up to 8 among 64                           |
-| 28   | no        | block size / 16       | in bytes     |                                            |
-|  6   | no        | number of blocks(*)   | 0 to 63      | hint for decompressor                      |
-|  4   | no        | header checksum       | 0 to 15      | checksum if bitstream version >= 3, else 0 |  
+| bits        | role                  | value         | comment                                                  |
+| 32          | magic number          | 0x4B414E5A    | 'KANZ'                                                   |
+|  4          | bit stream version    | 5             |                                                          |
+|  1          | block checksum ?      | 0 or 1        |                                                          |
+|  5          | entropy               | see table     | one among 32                                             |
+| 48          | transforms (8*6 bits) | see table     | up to 8 among 64                                         |
+| 28          | block size / 16       | in bytes      |                                                          |
+|  2          | bits for input size   | 0 to 3        | not provided or >= 2^48: 0, <2^16: 1, <2^32: 2, <2^48: 3 |
+|  0,16,32,48 | input size(*)         | 0 to (2^48)-1 | checked by the decompressor                              |
+|  16         | header checksum       | 0 to 65535    | checked by the decompressor                              |
 
-(*) Number of blocks: If the size of the data is not available to the compressor, 0 is written. Otherwise the compressor divides the input size by the block size (up to 63). This value is used by the decompressor as a hint to optimize the memory allocation in multi-threaded scenarios.
+(*) If the input size is not available to the compressor, this field is skipped.
 
 entropy:
 
