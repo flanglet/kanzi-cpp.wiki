@@ -101,7 +101,7 @@ Throughput (KB/s): 384000
 == Can I find information about a compressed file without decompressing? ==
 Yes, just use a combination of options (verbosity, from and to):
 ```
-./kanzi -d -i /tmp/silesia.tar.knz -f -v 3 --from=1 --to=1
+kanzi -d -i /tmp/silesia.tar.knz -f -v 3 --from=1 --to=1
 
 1 file to decompress
 
@@ -125,6 +125,30 @@ Input size:        68350949
 Output size:       0
 Throughput (KB/s): 0
 ```
+
+== How does kanzi ensure data integrity ? ==
+* The bitstream header is CRC checked during decompression.
+* All transforms sanitize paramaters coming from the bitstream during decompression.
+* The decompressor checks the size of the output file against the original size stored in the bitstream (when available).
+* A 32 bit CRC is stored for each block when the -x/--checksum command line option is provided.
+
+There is no hash for the whole original file in the bitstream. However, adding a hash is possible with the following trick:
+```
+# compress and append MD5 of original file
+kanzi -c -i log -l 2
+md5sum log | cut -d " " -f 1 >> log.knz
+
+# decompress
+kanzi -d -i log.knz
+
+# check MD5 of decompressed file vs stored one
+tail -c 33 log.knz
+be8ddef3d35483622f2fab9a4f812040
+
+md5sum log.knz.bak | cut -d " " -f 1
+be8ddef3d35483622f2fab9a4f812040
+```
+
 
 == Will kanzi bitstream be backward compatible in future releases ? ==
 
