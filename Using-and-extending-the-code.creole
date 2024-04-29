@@ -106,20 +106,18 @@ int testDecompress()
 
     do {
         w = blkSize;
-        res = decompress(ctx, dst, &r, &w);
+        r= decompress(ctx, dst, &r, &w);
 
         if ((w = fwrite(dst, 1, w, out)) == 0)
             break;
 
         inSize += r;
         outSize += w;
-    } while (res == 0);
+    } while (r == 0);
 
-    if (res) {
-       if ((res = disposeDecompressor(ctx)) == 0) {
-          printf("Size before decompression: %i bytes(s)\n", inSize);
-          printf("Size after decompression:  %i bytes(s)\n", outSize);
-       }
+    if ((res = disposeDecompressor(ctx)) == 0) {
+       printf("Size before decompression: %i bytes(s)\n", inSize);
+       printf("Size after decompression:  %i bytes(s)\n", outSize);
     }
 
     fclose(in);
@@ -153,12 +151,10 @@ int testCompress()
         outSize += w;
     }
 
-    if (res) {
-       if ((res = disposeCompressor(ctx, &w)) == 0) {
-          outSize += w;
-          printf("Size before compression: %i bytes(s)\n", inSize);
-          printf("Size after compression:  %i bytes(s)\n", outSize);
-       }
+    if ((res = disposeCompressor(ctx, &w)) == 0) {
+       outSize += w;
+       printf("Size before compression: %i bytes(s)\n", inSize);
+       printf("Size after compression:  %i bytes(s)\n", outSize);
     }
 
     fclose(in);
