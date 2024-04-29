@@ -106,7 +106,7 @@ int testDecompress()
 
     do {
         w = blkSize;
-        r= decompress(ctx, dst, &r, &w);
+        r = decompress(ctx, dst, &r, &w);
 
         if ((w = fwrite(dst, 1, w, out)) == 0)
             break;
