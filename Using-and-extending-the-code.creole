@@ -90,7 +90,7 @@ Below is an example of a C program compressing and decompressing data using the 
 int testDecompress()
 {
     const int blkSize = 4 * 1024 * 1024;
-    struct dData dd = { blkSize, 1 };
+    struct dData dd = { blkSize, 4, 0 };
     FILE* in = fopen("/tmp/enwik8.knz", "rb");
     FILE* out = fopen("/tmp/enwik8.knz.bak", "wb");
     struct dContext* ctx;
@@ -127,7 +127,7 @@ int testDecompress()
 int testCompress()
 {
     const int blkSize = 4 * 1024 * 1024;
-    struct cData cd = { "BWT+RANK+MTFT", "FPAQ", blkSize, 1, 4 };
+    struct cData cd = { "BWT+RANK+MTFT", "FPAQ", blkSize, 4, 1, 0 };
     FILE* in = fopen("/tmp/enwik8", "rb");
     FILE* out = fopen("/tmp/enwik8.knz", "wb");
     struct cContext* ctx;
