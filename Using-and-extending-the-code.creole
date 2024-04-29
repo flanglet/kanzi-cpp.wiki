@@ -113,11 +113,13 @@ int testDecompress()
         outSize += w;
     } while (res == 0);
 
-    if ((res = disposeDecompressor(ctx)) != 0)
-        return res;
+    if (res) {
+       if ((res = disposeDecompressor(ctx)) == 0) {
+          printf("Size before decompression: %i bytes(s)\n", inSize);
+          printf("Size after decompression:  %i bytes(s)\n", outSize);
+       }
+    }
 
-    printf("Size before decompression: %i bytes(s)\n", inSize);
-    printf("Size after decompression:  %i bytes(s)\n", outSize);
     fclose(in);
     fclose(out);
     free(dst);
@@ -141,18 +143,20 @@ int testCompress()
 
     while ((r = fread(src, 1, blkSize, in)) != 0) {
         if ((res = compress(ctx, src, &r, &w)) != 0)
-            return res;
+            break;
 
         inSize += r;
         outSize += w;
     }
 
-    if ((res = disposeCompressor(ctx, &w)) != 0)
-        return res;
+    if (res) {
+       if ((res = disposeCompressor(ctx, &w)) == 0) {
+          outSize += w;
+          printf("Size before compression: %i bytes(s)\n", inSize);
+          printf("Size after compression:  %i bytes(s)\n", outSize);
+       }
+    }
 
-    outSize += w;
-    printf("Size before compression: %i bytes(s)\n", inSize);
-    printf("Size after compression:  %i bytes(s)\n", outSize);
     fclose(in);
     fclose(out);
     free(src);
