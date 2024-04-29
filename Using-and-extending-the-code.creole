@@ -92,13 +92,15 @@ int testDecompress()
     const int blkSize = 4 * 1024 * 1024;
     struct dData dd = { blkSize, 4, 0 };
     FILE* in = fopen("/tmp/enwik8.knz", "rb");
-    FILE* out = fopen("/tmp/enwik8.knz.bak", "wb");
     struct dContext* ctx;
     int res = 0;
 
-    if ((res = initDecompressor(&dd, in, &ctx)) != 0)
+    if ((res = initDecompressor(&dd, in, &ctx)) != 0) {
+        fclose(in);
         return res;
+    }
 
+    FILE* out = fopen("/tmp/enwik8.knz.bak", "wb");
     int r = 0, w = 0, inSize = 0, outSize = 0;
     BYTE* dst = (BYTE*)malloc(blkSize);
 
@@ -131,13 +133,15 @@ int testCompress()
     const int blkSize = 4 * 1024 * 1024;
     struct cData cd = { "BWT+RANK+MTFT", "FPAQ", blkSize, 4, 1, 0 };
     FILE* in = fopen("/tmp/enwik8", "rb");
-    FILE* out = fopen("/tmp/enwik8.knz", "wb");
     struct cContext* ctx;
     int res = 0;
 
-    if ((res = initCompressor(&cd, out, &ctx)) != 0)
+    if ((res = initCompressor(&cd, out, &ctx)) != 0) {
+        fclose(in);
         return res;
+    }
 
+    FILE* out = fopen("/tmp/enwik8.knz", "wb");
     int r = 0, w = 0, inSize = 0, outSize = 0;
     BYTE* src = (BYTE*)malloc(blkSize);
 
