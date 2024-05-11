@@ -128,7 +128,7 @@ Throughput (KB/s): 0
 
 == How does kanzi ensure data integrity ? ==
 * The bitstream header is CRC checked during decompression.
-* All transforms sanitize paramaters coming from the bitstream during decompression.
+* All transforms sanitize parameters coming from the bitstream during decompression.
 * The decompressor checks the size of the output file against the original size stored in the bitstream (when available).
 * A 32 bit CRC is stored for each block when the -x/--checksum command line option is provided.
 
