@@ -109,11 +109,11 @@ The empty block is therefore just a 0 byte (five 0 bits for log(code block size)
 
 Each block header (except for the last empty block) is followed by block data.
 
-| bits    | optional? | role                       | comment                                |
-|  8      | no        | block mode                 | see format below                       |
-|  8      | yes       | block transform skip flags | present if more than 4 transforms only |
-| 8*ds    | no        | data                       | ds = 1+((mode>>5)&0x03)                | 
-|  32     | yes       | block checksum             | XXHash32 checksum                      |
+| bits    | optional? | role                       | comment                                 |
+|  8      | no        | block mode                 | see format below                        |
+|  8      | yes       | block transform skip flags | present if more than 4 transforms only  |
+|  8*cs   | no        | data                       | compressed size cs = 1+((mode>>5)&0x03) | 
+|  32,64  | yes       | block checksum             | XXHash32 or XXHash64 block checksum     |
 
 {{{
 // mode | 0b10000000 => copy block
@@ -126,8 +126,8 @@ Each block header (except for the last empty block) is followed by block data.
 }}}
 
 To decode a block
-* Decode the block header
+* Extract the compressed data size from the block header
 * Read the block data
-* Entropy decode the data
-* Run sequentially every inverse transform on the decoded data (except those with a skip flag set to 1)
+* If the block is a "copy block", just copy the data to the output
+* Else, entropy decode the data, then run sequentially every inverse transform on the decoded data (except those with a skip flag set to 1)
 * If a checksum was present, compute checksum of the decompressed data and compare with the checksum provided in the bitstream 
