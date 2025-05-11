@@ -16,17 +16,17 @@ The header is present once at the beginning of the stream.
 
 The structure of the header for bitstream version 6 is described below.
 
-| bits        | role                  | value         | comment                                                         |  name          |
-| 32          | magic number          | 0x4B414E5A    | 'KANZ'                                                          |                |
-|  4          | bit stream version    | 6             | current version                                                 | bsVersion      |
-|  2          | block checksum ?      | 0 to 3        | 0: no checksum, 1: 32 bit, 2: 64 bits, 3: invalid               |                |
-|  5          | entropy               | see table     | one among 32                                                    | _entropyType   |
-| 48          | transforms (8*6 bits) | see table     | up to 8 among 64                                                | _trasnformType |
-| 28          | block size / 16       | in bytes      | block size between 1024 and 1024*1024*1024.                     | _blockSize     |
-|  2          | bits for input size   | 0 to 3        | not provided or >= 2^48: 0, <2^16: 1, <2^32: 2, <2^48: 3        | szMask         |
-|  0,16,32,48 | original size(*)      | 0 to (2^48)-1 | hint for the decompressor                                       | _outputSize    |
-|  15         | padding               | 0             |                                                                 |                |
-|  24         | header checksum       | 0 to (2^24)-1 | see formula below, checked by the decompressor                  | checksum       |
+| bits        | role                | value         | comment                                                   |  name          |
+| 32          | magic number        | 0x4B414E5A    | 'KANZ'                                                    |                |
+|  4          | bit stream version  | 6             | current version                                           | bsVersion      |
+|  2          | block checksum      | 0 to 3        | 0: no checksum, 1: 32 bit, 2: 64 bits, 3: invalid         |                |
+|  5          | entropy             | see table     | one among 32                                              | _entropyType   |
+| 48          | transforms          | see table     | up to 8 among 64                                          | _transformType |
+| 28          | block size / 16     | in bytes      | block size between 1024 and 1024*1024*1024.               | _blockSize     |
+|  2          | bits for input size | 0 to 3        | not provided or >= 2^48: 0, <2^16: 1, <2^32: 2, <2^48: 3  | szMask         |
+|  0,16,32,48 | original size(*)    | 0 to (2^48)-1 | hint for the decompressor                                 | _outputSize    |
+|  15         | padding             | 0             |                                                           |                |
+|  24         | header checksum     | 0 to (2^24)-1 | see formula below, checked by the decompressor            | checksum       |
 
 (*) If the input size is not available to the compressor, this field is skipped.
 
@@ -68,7 +68,7 @@ entropy types:
 * ANS1_TYPE    = 8; // Asymmetric Numerical System order 1
 * TPAQX_TYPE   = 9; // Tangelo PAQ Extra
 
-transform:
+transform types:
 
 * NONE_TYPE    = 0;  // Copy
 * BWT_TYPE     = 1;  // Burrows Wheeler
