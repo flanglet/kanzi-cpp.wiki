@@ -19,13 +19,13 @@ The structure of the header for bitstream version 6 is described below.
 | bits        | role                | value         | comment                                                   |  name          |
 | 32          | magic number        | 0x4B414E5A    | 'KANZ'                                                    |                |
 |  4          | bit stream version  | 6             | current version                                           | bsVersion      |
-|  2          | block checksum      | 0 to 3        | 0: no checksum, 1: 32 bit, 2: 64 bits, 3: invalid         |                |
+|  2          | block checksum      | 0 to 3        | 0: no checksum, 1: 32 bit, 2: 64 bits, 3: invalid         | ckType         |
 |  5          | entropy             | see table     | one among 32                                              | _entropyType   |
 | 48          | transforms          | see table     | up to 8 among 64 (8*6 bits)                               | _transformType |
 | 28          | block size / 16     | in bytes      | block size between 1024 and 1024*1024*1024.               | _blockSize     |
 |  2          | bits for input size | 0 to 3        | not provided or >= 2^48: 0, <2^16: 1, <2^32: 2, <2^48: 3  | szMask         |
 |  0,16,32,48 | original size(*)    | 0 to (2^48)-1 | if present, checked by the decompressor                   | _outputSize    |
-|  15         | padding             | 0             |                                                           |                |
+|  15         | padding             | 0             | reserved for future use                                   |                |
 |  24         | header checksum     | 0 to (2^24)-1 | see formula below, checked by the decompressor            | checksum       |
 
 (*) If the input size is not available to the compressor, this field is skipped.
@@ -105,25 +105,37 @@ Each block starts with a header with the following format:
 |  5      | no        | log(cbs) - 3   | block size <= 1GB                            |
 |log(cbs) | no        | cbs            | compressed block size (cbs), if 0 last block |
 
-The empty block is therefore just a 0 byte (five 0 bits for log(code block size)-3 and three 0 bits for the block size).
+The compressed block size is 1 << log(cbs) bits.
+
+The last (empty) block is just one byte: five 0 bits for log(code block size)-3 and three 0 bits for the block size.
 
 Each block header (except for the last empty block) is followed by block data.
 
-| bits    | optional? | role                       | comment                                 |
-|  8      | no        | block mode                 | see format below                        |
-|  8      | yes       | block transform skip flags | present if more than 4 transforms only  |
-|  8*cs   | no        | data                       | compressed size cs = 1+((mode>>5)&0x03) | 
-|  32,64  | yes       | block checksum             | XXHash32 or XXHash64 block checksum     |
+| bits     | optional? | role                       | comment                                          |
+|  8       | no        | block mode                 | see format below                                 |
+|  8       | yes       | block transform skip flags | only present if more than 4 transforms           |
+|  8*ps    | no        | data                       | pre-transform size ps = 1+((mode>>5)&0x03) bytes | 
+|  0,32,64 | yes       | block checksum             | XXHash32 or XXHash64 block checksum              |
+
+The pre-transforms size is the size of the data after entropy decoding and before applying inverse transforms.
 
 {{{
 // mode | 0b10000000 => copy block
 //      | 0b0yy00000 => size(size(block))-1
-//      | 0b000y0000 => 1 if more than 4 transforms
 //  case 4 transforms or less
-//      | 0b0000yyyy => transform sequence skip flags (1 means skip)
-//  case more than 4 transforms, read next byte
-//      | 0byyyyyyyy => transform sequence skip flags (1 means skip)
+//      | 0b0001yyyy => transform sequence skip flags (1 means skip)
+//  case more than 4 transforms
+//      | 0b0yy00000 0byyyyyyyy => transform sequence skip flags in next byte (1 means skip)
 }}}
+
+The skipFlag byte contains information about which transforms to apply (starting from the MSB).
+
+example: 
+
+TEXT+UTF+BWT+RANK+ZRLT 
+
+skipFlag = 0b01000111 => process Text (0), skip UTF (1), process BWT, RANK and ZRLT (0).
+
 
 To decode a block
 * Extract the compressed data size from the block header
