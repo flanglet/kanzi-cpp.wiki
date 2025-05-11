@@ -1,6 +1,6 @@
 == Introduction ==
 
-A Kanzi bitstream usually starts with a header but can be leaderless. 
+A Kanzi bitstream usually starts with a header but can be headless. 
 
 In the latter case, a decompressor must know specific information about the bitstream in order to decompress it: 
 * the bitstream version (less than 16)
@@ -12,7 +12,7 @@ In the latter case, a decompressor must know specific information about the bits
 
 == Bitstream header format ==
 
-The header is present once at the beginning of the stream. 
+Except for headless mode, the header is present once at the beginning of the stream. 
 
 The structure of the header for bitstream version 6 is described below.
 
@@ -21,10 +21,10 @@ The structure of the header for bitstream version 6 is described below.
 |  4          | bit stream version  | 6             | current version                                           | bsVersion      |
 |  2          | block checksum      | 0 to 3        | 0: no checksum, 1: 32 bit, 2: 64 bits, 3: invalid         |                |
 |  5          | entropy             | see table     | one among 32                                              | _entropyType   |
-| 48          | transforms          | see table     | up to 8 among 64                                          | _transformType |
+| 48          | transforms          | see table     | up to 8 among 64 (8*6 bits)                               | _transformType |
 | 28          | block size / 16     | in bytes      | block size between 1024 and 1024*1024*1024.               | _blockSize     |
 |  2          | bits for input size | 0 to 3        | not provided or >= 2^48: 0, <2^16: 1, <2^32: 2, <2^48: 3  | szMask         |
-|  0,16,32,48 | original size(*)    | 0 to (2^48)-1 | hint for the decompressor                                 | _outputSize    |
+|  0,16,32,48 | original size(*)    | 0 to (2^48)-1 | if present, checked by the decompressor                   | _outputSize    |
 |  15         | padding             | 0             |                                                           |                |
 |  24         | header checksum     | 0 to (2^24)-1 | see formula below, checked by the decompressor            | checksum       |
 
@@ -52,7 +52,7 @@ Formula to compute header checksum:
    cksum &= ((1 << 24) - 1);
 }}}
 
-This checksum must be identical to the 24 bit checksum value at the end of the bitstream, otherwise the header is corrupted.
+This checksum must be identical to the 24 bit checksum value at the end of the bitstream header, otherwise the header is corrupted.
 
 
 
