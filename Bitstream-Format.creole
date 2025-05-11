@@ -32,7 +32,8 @@ The structure of the header for bitstream version 6 is described below.
 
 Formula to compute header checksum:
 {{{
-   // bsVersion, _entropyType, _transformType, _outputSize and _blockSize are all read from the header (see above)
+   // bsVersion, _entropyType, _transformType, _outputSize 
+   // and _blockSize are all read from the header (see above)
 
    uint32 seed = 0x01030507 * uint32(bsVersion);
    const uint32 HASH = 0x1E35A7BD;
@@ -92,14 +93,21 @@ transform types:
 * DNA_TYPE     = 19; // DNA codec
 
 
-block header (at the beginning of each block)
+== block header format ==
+
+After the header, one or many blocks must be present.
+
+The bitstream must end with an empty block (which signals a valid end of stream).
+
+Each block starts with a header with the following format:
 
 | bits    | optional? | role           | comment                                      |
 |  5      | no        | log(cbs) - 3   | block size <= 1GB                            |
 |log(cbs) | no        | cbs            | compressed block size (cbs), if 0 last block |
-| 8*cbs   | no        | block data     | if cbs = 0, no data                          |
 
-block data
+The empty block is therefore just a 0 byte (five 0 bits for log(code block size)-3 and three 0 bits for the block size).
+
+Each block header (except for the last empty block) is followed by block data.
 
 | bits    | optional? | role                       | comment                                |
 |  8      | no        | block mode                 | see format below                       |
