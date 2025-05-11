@@ -1,16 +1,19 @@
-## Introduction
+== Introduction ==
 
-A Kanzi bitstream usually starts with a header but can be leaderless. In the latter case, a decompressor must know specific information about the bitstream in order to decompress it: 
-* the required information are the bitstream version (less than 16)
+A Kanzi bitstream usually starts with a header but can be leaderless. 
+
+In the latter case, a decompressor must know specific information about the bitstream in order to decompress it: 
+* the bitstream version (less than 16)
 * the block size (between MIN_BITSTREAM_BLOCK_SIZE=1024 and MAX_BITSTREAM_BLOCK_SIZE=1024*0124*1024)
 * the name of the entropy codec
 * the list of names of the transforms (up to 8)
 * the checksum type (0, 32 or 64 as the number of bits).
 
 
-## bitstream header format
+== Bitstream header format ==
 
 The header is present once at the beginning of the stream. 
+
 The structure of the header for bitstream version 6 is described below.
 
 | bits        | role                  | value         | comment                                                         |  name          |
@@ -28,23 +31,25 @@ The structure of the header for bitstream version 6 is described below.
 (*) If the input size is not available to the compressor, this field is skipped.
 
 Formula to compute header checksum:
-// bsVersion, _entropyType, _transformType, _outputSize and _blockSize are all read from the header (see above)
+{{{
+   // bsVersion, _entropyType, _transformType, _outputSize and _blockSize are all read from the header (see above)
 
-    uint32 seed = 0x01030507 * uint32(bsVersion);
-    const uint32 HASH = 0x1E35A7BD;
-    uint32 cksum = HASH * seed;
-    cksum ^= (HASH * uint32(~_entropyType));
-    cksum ^= (HASH * uint32((~_transformType) >> 32));
-    cksum ^= (HASH * uint32(~_transformType));
-    cksum ^= (HASH * uint32(~_blockSize));
+   uint32 seed = 0x01030507 * uint32(bsVersion);
+   const uint32 HASH = 0x1E35A7BD;
+   uint32 cksum = HASH * seed;
+   cksum ^= (HASH * uint32(~_entropyType));
+   cksum ^= (HASH * uint32((~_transformType) >> 32));
+   cksum ^= (HASH * uint32(~_transformType));
+   cksum ^= (HASH * uint32(~_blockSize));
 
-    if (szMask != 0) {
-        cksum ^= (HASH * uint32((~_outputSize) >> 32));
-        cksum ^= (HASH * uint32(~_outputSize));
-    }
+   if (szMask != 0) {
+       cksum ^= (HASH * uint32((~_outputSize) >> 32));
+       cksum ^= (HASH * uint32(~_outputSize));
+   }
 
-    cksum = (cksum >> 23) ^ (cksum >> 3);
-    cksum &= ((1 << 24) - 1);
+   cksum = (cksum >> 23) ^ (cksum >> 3);
+   cksum &= ((1 << 24) - 1);
+}}}
 
 This checksum must be identical to the 24 bit checksum value at the end of the bitstream, otherwise the header is corrupted.
 
