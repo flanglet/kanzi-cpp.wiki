@@ -23,7 +23,7 @@ The structure of the header for bitstream version 6 is described below.
 |  5          | entropy             | see table     | one among 32                                              | _entropyType   |
 | 48          | transforms          | see table     | up to 8 among 64 (8*6 bits)                               | _transformType |
 | 28          | block size / 16     | in bytes      | block size between 1024 and 1024*1024*1024.               | _blockSize     |
-|  2          | bits for input size | 0 to 3        | not provided or >= 2^48: 0, <2^16: 1, <2^32: 2, <2^48: 3  | szMask         |
+|  2          | bits for input size | 0 to 3        | 0: not provided or >= 2^48, 1: <2^16, 2: <2^32, 3: <2^48  | szMask         |
 |  0,16,32,48 | original size(*)    | 0 to (2^48)-1 | if present, checked by the decompressor                   | _outputSize    |
 |  15         | padding             | 0             | reserved for future use                                   |                |
 |  24         | header checksum     | 0 to (2^24)-1 | see formula below, checked by the decompressor            | checksum       |
@@ -117,7 +117,7 @@ Each block header (except for the last empty block) is followed by block data.
 |  8*ps    | no        | data                       | pre-transform size ps = 1+((mode>>5)&0x03) bytes | 
 |  0,32,64 | yes       | block checksum             | XXHash32 or XXHash64 block checksum              |
 
-The pre-transforms size is the size of the data after entropy decoding and before applying inverse transforms.
+The pre-transform size is the size of the data after entropy decoding and before applying inverse transforms.
 
 {{{
 // mode | 0b10000000 => copy block
