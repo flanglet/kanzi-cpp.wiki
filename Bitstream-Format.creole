@@ -131,17 +131,17 @@ The pre-transform size is the size of the data after entropy decoding and before
 
 The skipFlag byte contains information about which transforms to apply (starting from the MSB).
 
-example: 
+Example: 
 
 TEXT+UTF+BWT+RANK+ZRLT 
 
 skipFlag = 0b01000111 => process Text (0), skip UTF (1), process BWT, RANK and ZRLT (0).
 
 
-How to decode a block:
+How to decompress a block:
 
 * Extract the compressed data size from the block header
-* Read the block data
+* Read the mode and the block data
 * If the block is a "copy block", just copy the data to the output
 * Else, entropy decode the data, then run sequentially every inverse transform on the decoded data (except those with a skip flag set to 1)
 * If a checksum was present, compute checksum of the decompressed data and compare with the checksum provided in the bitstream 
