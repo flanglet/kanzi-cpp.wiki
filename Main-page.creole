@@ -63,7 +63,9 @@ Description:
 Usage
 
 {{{
-Kanzi 2.3.0 (c) Frederic Langlet
+Kanzi 2.4.0 (c) Frederic Langlet
+
+Usage: kanzi [-c|-d] [flags and files in any order]
 
 Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
          Neal Burns, Fabian Giesen, Jarek Duda, Ilya Grebnov
@@ -164,6 +166,8 @@ Type {{{kanzi -c -h}}} or {{{kanzi -d -h}}} to get help specific to compression 
 
 * PACK: a fast transform replacing unused symbols with aliases based on frequencies.
 
+* DNA: same as PACK but triggered only when DNA data is detected.
+
 == Entropy codecs ==
 
 Several entropy codecs have been implemented (sorted by increasing compression):
@@ -182,22 +186,22 @@ Several entropy codecs have been implemented (sorted by increasing compression):
 
 == Compression levels ==
 
-0 = NONE&NONE (store)
+        0 = NONE&NONE (store)
 
-1 = PACK+LZ&NONE
+        1 = LZX&NONE
 
-2 = PACK+LZ&HUFFMAN
+        2 = DNA+LZ&HUFFMAN
 
-3 = TEXT+UTF+PACK+MM+LZX&HUFFMAN
+        3 = TEXT+UTF+PACK+MM+LZX&HUFFMAN
 
-4 = TEXT+UTF+EXE+PACK+MM+ROLZ&NONE
+        4 = TEXT+UTF+EXE+PACK+MM+ROLZ&NONE
 
-5 = TEXT+UTF+BWT+RANK+ZRLT&ANS0
+        5 = TEXT+UTF+BWT+RANK+ZRLT&ANS0
 
-6 = TEXT+UTF+BWT+SRT+ZRLT&FPAQ
+        6 = TEXT+UTF+BWT+SRT+ZRLT&FPAQ
 
-7 = LZP+TEXT+UTF+BWT+LZP&CM
+        7 = LZP+TEXT+UTF+BWT+LZP&CM
 
-8 = EXE+RLT+TEXT+UTF&TPAQ
+        8 = EXE+RLT+TEXT+UTF+DNA&TPAQ
 
-9 = EXE+RLT+TEXT+UTF&TPAQX
+        9 = EXE+RLT+TEXT+UTF+DNA&TPAQX
