@@ -158,7 +158,7 @@ be8ddef3d35483622f2fab9a4f812040
 
 Yes, the bitstream version is part of the bitstream header and is used during decompression to ensure that old versions can be decompressed. 
 
-This guarantee only applies to releases. Users can expect incompatibilities or breakage due to bitstream changes in between releases. Therefore, it is recommended to use releases only as a general rule, and git snapshots should be restricted to tests.
+This guarantee only applies to releases (and it may exceptionally be broken if necessary to fix a faulty behavior in old releases). Users can expect incompatibilities or breakage due to bitstream changes in between releases. Therefore, it is recommended to use releases only as a general rule, and git snapshots should be restricted to tests.
 
 
 
