@@ -24,7 +24,7 @@ uint64 testCompress(byte block[], uint length) {
         OutputStream* os = new ofstream("compressed.knz", ofstream::out | ofstream::binary);
 
         // Create a CompressedOutputStream
-        CompressedOutputStream cos(*os, "HUFFMAN", "RLT+TEXT", 1024 * 1024, true, 4);
+        CompressedOutputStream cos(*os, 4, "HUFFMAN", "RLT+TEXT", 1024 * 1024, true);
 
         // Compress block
         cos.write((const char*) block, length);
@@ -66,7 +66,7 @@ int main(int argc, const char** argv)
 
     if (sz > 0) {
        uint64 c = testCompress(block, sz);
-       cout << "Block compressed from " << r << " bytes to " << c << " bytes" << endl; 
+       cout << "Block compressed from " << sz << " bytes to " << c << " bytes" << endl; 
        testDecompress(block, sz);
     }
 
