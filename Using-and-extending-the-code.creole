@@ -7,6 +7,8 @@ Just create a CompressedOutputStream/CompressedInputStream to write/read compres
 Notice that CompressedOutputStream is a std::ostream and CompressedInputStream is a std::istream, so most operations on streams work as usual.
 
 ```cpp
+/* EG. g++ testAPI.cpp -o testAPI -lkanzi */
+
 #include <fstream>
 #include <iostream>
 #include "types.hpp"
@@ -66,8 +68,9 @@ int main(int argc, const char** argv)
 
     if (sz > 0) {
        uint64 c = testCompress(block, sz);
-       cout << "Block compressed from " << sz << " bytes to " << c << " bytes" << endl; 
-       testDecompress(block, sz);
+       cout << "Block compressed from " << sz << " bytes to " << c << " bytes" << endl;
+       uint64 d = testDecompress(block, sz);
+       cout << "Block decompressed from " << d << " bytes to " << sz << " bytes" << endl;
     }
 
     return 0;
