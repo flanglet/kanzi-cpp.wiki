@@ -40,7 +40,7 @@ bsc 3.3.9 -m0 -e2       4, 4  86.2 MB/s   105 MB/s    23567976  23.57 /tmp/enwik
 bzip3 1.5.1 -5          4, 4  25.5 MB/s  53.1 MB/s    23518120  23.52 /tmp/enwik8
 kanzi 2.4 -7            4, 4  59.9 MB/s  75.0 MB/s    22817356  22.82 /tmp/enwik8
 kanzi 2.4 -8            4, 4  15.7 MB/s  14.8 MB/s    21181988  21.18 /tmp/enwik8
-kanzi 2.4 -9            4, 4  12.1 MB/s  11.4 MB/s    20035836  20.04 /tmp/enwik8
+kanzi 2.4 -9            4, 4  11.8 MB/s  11.0 MB/s    20035140  20.04 /tmp/enwik8
 ```
 
 ## UTF
@@ -67,8 +67,7 @@ bsc 3.3.9 -m0 -e1       4, 4   118 MB/s   149 MB/s    25480792  25.48 /tmp/zhwik
 bzip3 1.5.1 -5          4, 4  26.3 MB/s  56.6 MB/s    25244042  25.24 /tmp/zhwiki100.xml
 kanzi 2.4 -7            4, 4  48.8 MB/s  64.2 MB/s    24769788  24.77 /tmp/zhwiki100.xml
 kanzi 2.4 -8            4, 4  11.8 MB/s  10.6 MB/s    22619348  22.62 /tmp/zhwiki100.xml
-kanzi 2.4 -9            4, 4  7.76 MB/s  7.32 MB/s    21433364  21.43 /tmp/zhwiki100.xml
-
+kanzi 2.4 -9            4, 4  7.56 MB/s  6.81 MB/s    21432812  21.43 /tmp/zhwiki100.xml
 ```
 
 ## Multimedia
@@ -95,7 +94,7 @@ bsc 3.3.9 -m0 -e1       4, 4   115 MB/s   125 MB/s    46134092  33.84 /tmp/polar
 bzip3 1.5.1 -5          4, 4  24.0 MB/s  53.7 MB/s    43809195  32.14 /tmp/polaroid.pnm
 kanzi 2.4 -7            4, 4  59.6 MB/s  62.3 MB/s    43308731  31.77 /tmp/polaroid.pnm
 kanzi 2.4 -8            4, 4  11.2 MB/s  10.1 MB/s    43179539  31.67 /tmp/polaroid.pnm
-kanzi 2.4 -9            4, 4  8.00 MB/s  7.22 MB/s    41955088  30.78 /tmp/polaroid.pnm
+kanzi 2.4 -9            4, 4  8.00 MB/s  7.24 MB/s    41954148  30.78 /tmp/polaroid.pnm
 
 
 Compressor name  C,D Threads Compress. Decompress. Compr. size  Ratio Filename
@@ -119,7 +118,7 @@ kanzi 2.4 -7            4, 4  15.5 MB/s  13.2 MB/s    14279062  72.11 /tmp/Chopi
 kanzi 2.4 -3            4, 4   226 MB/s  1193 MB/s    13839314  69.89 /tmp/Chopin.wav
 kanzi 2.4 -4            4, 4   525 MB/s   586 MB/s    11970309  60.45 /tmp/Chopin.wav
 kanzi 2.4 -8            4, 4  4.13 MB/s  3.70 MB/s    11567748  58.42 /tmp/Chopin.wav
-kanzi 2.4 -9            4, 4  2.74 MB/s  2.43 MB/s    10606102  53.56 /tmp/Chopin.wav
+kanzi 2.4 -9            4, 4  2.70 MB/s  2.46 MB/s    10606046  53.56 /tmp/Chopin.wav
 
 ```
 
@@ -147,7 +146,7 @@ kanzi 2.4 -7            4, 4  87.8 MB/s   124 MB/s   121301239  11.86 /tmp/linux
 bzip3 1.5.1 -5          4, 4  41.4 MB/s   113 MB/s   120219436  11.75 /tmp/linux-5.10.236.tar
 bsc 3.3.9 -m0 -e2       4, 4   158 MB/s   192 MB/s   118726800  11.61 /tmp/linux-5.10.236.tar
 kanzi 2.4 -8            4, 4  26.8 MB/s  24.7 MB/s    94184625   9.21 /tmp/linux-5.10.236.tar
-kanzi 2.4 -9            4, 4  19.8 MB/s  19.0 MB/s    89120330   8.71 /tmp/linux-5.10.236.tar
+kanzi 2.4 -9            4, 4  19.2 MB/s  19.2 MB/s    89131678   8.71 /tmp/linux-5.10.236.tar
 
 
 Compressor name  C,D Threads Compress. Decompress. Compr. size  Ratio Filename
@@ -176,7 +175,7 @@ bsc 3.3.9 -m0 -e2       4, 4  99.3 MB/s   105 MB/s    47726588  22.52 /tmp/siles
 bzip3 1.5.1 -5          4, 4  31.6 MB/s  70.8 MB/s    47631364  22.47 /tmp/silesia.tar
 kanzi 2.4 -7            4, 4  56.7 MB/s  66.7 MB/s    47312768  22.32 /tmp/silesia.tar
 kanzi 2.4 -8            4, 4  14.0 MB/s  13.0 MB/s    43260250  20.41 /tmp/silesia.tar
-kanzi 2.4 -9            4, 4  10.3 MB/s  9.58 MB/s    41858882  19.75 /tmp/silesia.tar
+kanzi 2.4 -9            4, 4  10.8 MB/s  10.1 MB/s    41858026  19.75 /tmp/silesia.tar
 ```
 
 ## DNA
@@ -203,6 +202,6 @@ bsc 3.3.9 -m0 -e1       4, 4   174 MB/s   251 MB/s    81870280   8.64 /tmp/SILVA
 zstd 1.5.7 -19          4, 1  13.0 MB/s  2390 MB/s    79287270   8.36 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
 kanzi 2.4 -7            4, 4  62.3 MB/s   110 MB/s    77255347   8.15 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
 kanzi 2.4 -8            4, 4  27.5 MB/s  25.0 MB/s    73786715   7.78 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-kanzi 2.4 -9            4, 4  20.5 MB/s  19.0 MB/s    66592785   7.02 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+kanzi 2.4 -9            4, 4  20.5 MB/s  18.8 MB/s    66596245   7.02 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
 
 ```
