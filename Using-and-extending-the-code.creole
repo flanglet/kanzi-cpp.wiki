@@ -79,15 +79,18 @@ int main(int argc, const char** argv)
 
 == Compressing/Decompressing data (C) ==
 
-Kanzi exposes a C API (see api/libapi.hpp) and can be built as a static (.a) or a dynamic library (.so/.dll).
+Kanzi exposes a C API (see api/Compressor.hpp and api/Decompressor.hpp) and can be built as a static (.a) or a dynamic library (.so/.dll).
 
 Below is an example of a C program compressing and decompressing data using the C API.
+
+Another example is test/TestAPI.c
 
 ```cpp
 /* EG. gcc testAPI.c -o r:\testAPI.exe -lkanzi */
 /* EG. gcc testAPI.c -o testAPI -lkanzi */
 
-#include "api/libapi.hpp"
+#include "api/Compressor.hpp"
+#include "api/Decompressor.hpp"
 #include <stdlib.h>
 
 int testDecompress()
