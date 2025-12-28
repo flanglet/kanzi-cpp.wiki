@@ -35,11 +35,11 @@ All multi-byte values are stored in Big-Endian order.
 | 32 | Magic Number | 0x4B414E5A | 'KANZ' constant |
 | 4 | bsVersion | 6 | Bitstream format version |
 | 2 | chkSize | 0..2 | Block checksum: 0=None, 1=32-bit, 2=64-bit, 3=Reserved |
-| 5 | _entropyType | 0..31 | Entropy codec identifier (see Section 5.1) |
-| 48 | _transformType | - | Eight 6-bit transform identifiers (see Section 5.2) |
-| 28 | _blockSize | - | Block size divided by 16 (1024 to 1GB) |
+| 5 | entropyType | 0..31 | Entropy codec identifier (see Section 5.1) |
+| 48 | transformType | - | Eight 6-bit transform identifiers (see Section 5.2) |
+| 28 | blockSize | - | Block size divided by 16 (1024 to 1GB) |
 | 2 | szMask | 0..3 | Size of the optional output size field |
-| 0,16,32,48 | _outputSize | - | Original uncompressed size (present only if szMask != 0) |
+| 0,16,32,48 | outputSize | - | Original uncompressed size (present only if szMask != 0) |
 | 15 | Padding | 0 | Reserved for future use (must be 0) |
 | 24 | Checksum | - | Header verification checksum |
 
@@ -168,7 +168,7 @@ If chkSize > 0 (a block checksum is available), compute the XXHash checksum of t
 | 1 | BWT |
 | 2 | BWTS |
 | 3 | LZ |
-| 4 | LZX |
+| 4 | Snappy (obsolete) |
 | 5 | RLT |
 | 6 | ZRLT |
 | 7 | MTFT |
@@ -180,7 +180,7 @@ If chkSize > 0 (a block checksum is available), compute the XXHash checksum of t
 | 13 | SRT |
 | 14 | LZP |
 | 15 | MM |
-| 16 | LZX (extended) |
+| 16 | LZX |
 | 17 | UTF |
 | 18 | PACK |
 | 19 | DNA |
