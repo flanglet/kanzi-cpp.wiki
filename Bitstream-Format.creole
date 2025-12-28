@@ -112,19 +112,18 @@ Bits 6-5: Pre-transform size field length minus 1 (values 0 to 3)
 Bit 4: Skip flags location
 
 ** 1: Skip flags are read as the next 8 bits in the bitstream
+
 ** 0: Skip flags are derived from the lower nibble of the Mode byte
 
 Bits 3-0: Inline skip flags for the first four transforms
 
 A bit set to 1 indicates that the corresponding transform is skipped.
-Skip Flags Resolution:
 
-If Bit 4 is 0:
-FinalSkipFlags = (Mode << 4) | 0x0F
-(Transforms 5 to 8 are implicitly skipped)
+Skip Flags Resolution: 
 
-If Bit 4 is 1:
-FinalSkipFlags is the explicitly read 8-bit SkipFlags value
+If Bit 4 is 0: FinalSkipFlags = (Mode << 4) | 0x0F (Transforms 5 to 8 are implicitly skipped)
+
+If Bit 4 is 1: FinalSkipFlags is the explicitly read 8-bit SkipFlags value
 
 === 4. Decompression Process ===
 
@@ -146,7 +145,7 @@ Otherwise (Compressed Block):
 
 ** Apply inverse transforms sequentially from last to first, skipping transforms whose corresponding bit in FinalSkipFlags is set.
 
-If chkSize > 0, compute the XXHash checksum of the decompressed block and compare it with the BlockChecksum stored in the bitstream.
+If chkSize > 0 (a block checksum is available), compute the XXHash checksum of the decompressed block and compare it with the BlockChecksum stored in the bitstream.
 
 === 5. Constants ===
 
