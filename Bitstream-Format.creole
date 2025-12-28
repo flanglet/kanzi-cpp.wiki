@@ -5,22 +5,25 @@ This document defines the bitstream format for the Kanzi lossless data compresso
 A Kanzi bitstream can be either standard (containing a global header) or headless.
 
 === 1. Introduction ===
+This document specifies the Kanzi bitstream format, which defines how compressed data produced by the Kanzi lossless data compressor is serialized into a binary representation suitable for storage or transmission.
 
-A standard Kanzi bitstream starts with a global header that fully describes the encoding parameters.
+A bitstream is an ordered sequence of bits that is interpreted sequentially from beginning to end. In Kanzi, the bitstream represents a complete compressed data stream and is decoded strictly in forward order.
 
-In headless mode, the global header is omitted and the decompressor must be provided externally with the following parameters before decoding:
+A Kanzi bitstream is composed of the following elements, in order:
 
-* Bitstream version (must be less than 16)
+* An optional global header, present only in standard mode
 
-* Block size in bytes (1024 to 1,073,741,824 inclusive)
+* A sequence of one or more compressed blocks
 
-* Entropy codec name
+* A mandatory End of Stream marker
 
-* Ordered list of transform names (maximum of 8)
+In standard mode, the global header appears once at the beginning of the bitstream and fully specifies all parameters required to decode the subsequent blocks, including the entropy codec, the list of transforms, the block size, and the checksum type.
 
-* Checksum type: 0 (none), 32, or 64 bits
+In headless mode, the global header is omitted. In this case, the decoder must be configured externally with the same parameters that would otherwise be provided by the header. The structure and interpretation of the compressed blocks are identical in both modes.
 
-Providing incorrect or inconsistent parameters in headless mode results in undefined behavior.
+Each block is compressed independently and can be decoded without reference to other blocks, except for the shared configuration defined by the global header or the external parameters in headless mode. This block-based design enables streaming operation, parallel decoding, and partial recovery in the presence of data corruption.
+
+Unless explicitly stated otherwise, all multi-byte numeric fields in the bitstream are stored in Big-Endian order, and all numeric values are unsigned.
 
 === 2. Global Header ===
 
@@ -37,7 +40,7 @@ All multi-byte values are stored in Big-Endian order.
 | 28 | _blockSize | - | Block size divided by 16 (1024 to 1GB) |
 | 2 | szMask | 0..3 | Size of the optional output size field |
 | 0,16,32,48 | _outputSize | - | Original uncompressed size (present only if szMask != 0) |
-| 15 | Padding | 0 | Reserved for future use (must be zero) |
+| 15 | Padding | 0 | Reserved for future use (must be 0) |
 | 24 | Checksum | - | Header verification checksum |
 
 ==== 2.1 Output Size Encoding ====
