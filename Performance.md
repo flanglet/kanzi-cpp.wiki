@@ -1,207 +1,276 @@
 Kanzi 2.4.0
 
-Apple M3 24 GB Sonoma 14.6.1
+AMD Risen 9950X on Ubuntu 25.10
 
-using a modified version of Lzbench 2.1 (https://github.com/inikep/lzbench).
+using Lzbench 2.2.1 @d1c833f (https://github.com/inikep/lzbench).
 
 lzbench provide a means to run in memory benchmarks of compression and decompression.
 
-lzbench 2.1 supports multi-threading by adding a thread pool external to the codecs and splitting the input into blocks.
-
-bsc & bzip3 are run using 4 threads based on the multi-threading support in lzbench.
-
-kanzi uses 4 threads natively (since the multi-threading support is baked into the library) instead of using the lzbench multi-threading approach.
-
-For lz4 and zstd which support multi-threading compression but single-threaded decompression, a test was run with 4 threads and another one with 1 thread and the results were combined.
-
-This testing method should provide results closer to real life scenarios than blindly running all compressors either with 1 or 4 threads.  
+This testing method should provide results closer to real life scenarios than blindly running all compressors either with 1 or 16 threads.  
 
 
 ## Text
 
 ```
-Compressor name  C,D Threads Compress. Decompress. Compr. size  Ratio Filename
-lz4 1.10.0              4, 1  2522 MB/s  5135 MB/s    57262281  57.26 /tmp/enwik8
-lzav 4.22 -1            1, 1   503 MB/s  3208 MB/s    46466041  46.47 /tmp/enwik8
-kanzi 2.4 -1            4, 4   596 MB/s  4993 MB/s    43644009  43.64 /tmp/enwik8
-lzav 4.22 -2            1, 1   141 MB/s  3769 MB/s    39209855  39.21 /tmp/enwik8
-kanzi 2.4 -2            4, 4   842 MB/s  3171 MB/s    37570400  37.57 /tmp/enwik8
-brotli 1.1.0 -2         1, 1   171 MB/s   487 MB/s    36949842  36.95 /tmp/enwik8
-zstd 1.5.7 -3           4, 1  1169 MB/s  1350 MB/s    35566782  35.57 /tmp/enwik8
-kanzi 2.4 -3            4, 4   352 MB/s  1051 MB/s    32466228  32.47 /tmp/enwik8
-zstd 1.5.7 -9           4, 1   240 MB/s  1483 MB/s    31784323  31.78 /tmp/enwik8
-brotli 1.1.0 -6         1, 1  51.2 MB/s   596 MB/s    31003210  31.00 /tmp/enwik8
-kanzi 2.4 -4            4, 4   330 MB/s   672 MB/s    29536513  29.54 /tmp/enwik8
-zstd 1.5.7 -19          4, 1  14.5 MB/s  1317 MB/s    28993324  28.99 /tmp/enwik8
-kanzi 2.4 -5            4, 4   149 MB/s   267 MB/s    26523936  26.52 /tmp/enwik8
-bsc 3.3.9 -m0 -e0       4, 4   120 MB/s   211 MB/s    24169136  24.17 /tmp/enwik8
-kanzi 2.4 -6            4, 4  97.7 MB/s   124 MB/s    24076761  24.08 /tmp/enwik8
-bsc 3.3.9 -m0 -e2       4, 4  86.2 MB/s   105 MB/s    23567976  23.57 /tmp/enwik8
-bzip3 1.5.1 -5          4, 4  25.5 MB/s  53.1 MB/s    23518120  23.52 /tmp/enwik8
-kanzi 2.4 -7            4, 4  59.9 MB/s  75.0 MB/s    22817356  22.82 /tmp/enwik8
-kanzi 2.4 -8            4, 4  15.7 MB/s  14.8 MB/s    21181988  21.18 /tmp/enwik8
-kanzi 2.4 -9            4, 4  11.8 MB/s  11.0 MB/s    20035140  20.04 /tmp/enwik8
+Compressor name I_Threads Compress. Decompress. Compr. size  Ratio Filename
+kanzi 2.5.0 -1         16  3143 MB/s 10407 MB/s   378012139  37.80 /tmp/enwik9
+kanzi 2.5.0 -2         16  3691 MB/s 10235 MB/s   331049086  33.10 /tmp/enwik9
+kanzi 2.5.0 -3         16  1908 MB/s  4557 MB/s   288501431  28.85 /tmp/enwik9
+kanzi 2.5.0 -4         16  1252 MB/s  2158 MB/s   261397115  26.14 /tmp/enwik9
+kanzi 2.5.0 -5         16   576 MB/s  1215 MB/s   232405274  23.24 /tmp/enwik9
+kanzi 2.5.0 -6         16   375 MB/s   639 MB/s   209776674  20.98 /tmp/enwik9
+kanzi 2.5.0 -7         16   239 MB/s   372 MB/s   198969239  19.90 /tmp/enwik9
+kanzi 2.5.0 -8         16  64.2 MB/s  61.6 MB/s   183740649  18.37 /tmp/enwik9
+kanzi 2.5.0 -9         16  42.0 MB/s  42.4 MB/s   173379107  17.34 /tmp/enwik9
+zstd 1.5.7 -1          16  7642 MB/s  2615 MB/s   356916771  35.69 /tmp/enwik9
+zstd 1.5.7 -6          16  1691 MB/s  2404 MB/s   286433463  28.64 /tmp/enwik9
+zstd 1.5.7 -12         16   240 MB/s  2407 MB/s   266012607  26.60 /tmp/enwik9
+zstd 1.5.7 -22         16  3.56 MB/s  1490 MB/s   213721210  21.37 /tmp/enwik9
+brotli 1.2.0 -1         1   378 MB/s   630 MB/s   346792586  34.68 /tmp/enwik9
+brotli 1.2.0 -3         1   182 MB/s   713 MB/s   323128300  32.31 /tmp/enwik9
+brotli 1.2.0 -6         1  81.8 MB/s   825 MB/s   270757324  27.08 /tmp/enwik9
+brotli 1.2.0 -9         1  22.3 MB/s   856 MB/s   257473585  25.75 /tmp/enwik9
+lzav 5.7 -1             1   587 MB/s  3573 MB/s   393915280  39.39 /tmp/enwik9
+lzav 5.7 -2             1   130 MB/s  3929 MB/s   330360210  33.04 /tmp/enwik9
+libdeflate 1.24 -1      1   349 MB/s  1269 MB/s   349383354  34.94 /tmp/enwik9
+libdeflate 1.24 -3      1   225 MB/s  1381 MB/s   336575385  33.66 /tmp/enwik9
+libdeflate 1.24 -6      1   141 MB/s  1338 MB/s   323924787  32.39 /tmp/enwik9
+lizard 2.1 -19          1  14.0 MB/s  3127 MB/s   372092974  37.21 /tmp/enwik9
+lizard 2.1 -29          1  3.27 MB/s  2450 MB/s   323348239  32.33 /tmp/enwik9
+lizard 2.1 -39          1  13.6 MB/s  2509 MB/s   334314019  33.43 /tmp/enwik9
+lizard 2.1 -47          1  9.25 MB/s  1991 MB/s   307137980  30.71 /tmp/enwik9
+zlib-ng 2.2.5 -1        1   336 MB/s   728 MB/s   468040773  46.80 /tmp/enwik9
+zlib-ng 2.2.5 -4        1   143 MB/s   805 MB/s   332176751  33.22 /tmp/enwik9
+zlib-ng 2.2.5 -9        1  51.7 MB/s   863 MB/s   323085840  32.31 /tmp/enwik9
+xz 5.8.1 -1            16   393 MB/s   203 MB/s   292651596  29.27 /tmp/enwik9
+xz 5.8.1 -5            16  36.6 MB/s   259 MB/s   236826792  23.68 /tmp/enwik9
+xz 5.8.1 -9            16  8.44 MB/s   252 MB/s   215674156  21.57 /tmp/enwik9
+bsc 3.3.11 -m0 -e2     16  87.9 MB/s   187 MB/s   164205780  16.42 /tmp/enwik9
+bsc 3.3.11 -m0 -e1     16  92.0 MB/s   213 MB/s   165332714  16.53 /tmp/enwik9
+bsc 3.3.11 -m0 -e0     16  94.6 MB/s   228 MB/s   167449680  16.74 /tmp/enwik9
 ```
 
 ## UTF
 
 ```
-Compressor name  C,D Threads Compress. Decompress. Compr. size  Ratio Filename
-lz4 1.10.0              4, 1  3038 MB/s  5256 MB/s    56819478  56.82 /tmp/zhwiki100.xml
-lzav 4.22 -1            1, 1   603 MB/s  3288 MB/s    47404733  47.40 /tmp/zhwiki100.xml
-kanzi 2.4 -1            4, 4   523 MB/s  4842 MB/s    43602012  43.60 /tmp/zhwiki100.xml
-lzav 4.22 -2            1, 1   141 MB/s  3449 MB/s    40990565  40.99 /tmp/zhwiki100.xml
-kanzi 2.4 -2            4, 4   929 MB/s  3071 MB/s    40228397  40.23 /tmp/zhwiki100.xml
-zstd 1.5.7 -3           4, 1  1318 MB/s  1409 MB/s    38247915  38.25 /tmp/zhwiki100.xml
-brotli 1.1.0 -2         1, 1   194 MB/s   488 MB/s    39685613  39.69 /tmp/zhwiki100.xml
-kanzi 2.4 -3            4, 4   388 MB/s  1900 MB/s    34425146  34.43 /tmp/zhwiki100.xml
-zstd 1.5.7 -9           4, 1   255 MB/s  1462 MB/s    33730655  33.73 /tmp/zhwiki100.xml
-brotli 1.1.0 -6         1, 1  51.6 MB/s   506 MB/s    31921113  31.92 /tmp/zhwiki100.xml
-brotli 1.1.0 -9         1, 1  23.9 MB/s   516 MB/s    31200268  31.20 /tmp/zhwiki100.xml
-kanzi 2.4 -4            4, 4   353 MB/s   913 MB/s    31845252  31.85 /tmp/zhwiki100.xml
-kanzi 2.4 -5            4, 4   126 MB/s   253 MB/s    30240983  30.24 /tmp/zhwiki100.xml
-zstd 1.5.7 -19          4, 1  18.7 MB/s  1128 MB/s    30180443  30.18 /tmp/zhwiki100.xml
-kanzi 2.4 -6            4, 4  88.9 MB/s   115 MB/s    26668641  26.67 /tmp/zhwiki100.xml
-bsc 3.3.9 -m0 -e0       4, 4   128 MB/s   209 MB/s    26005746  26.01 /tmp/zhwiki100.xml
-bsc 3.3.9 -m0 -e1       4, 4   118 MB/s   149 MB/s    25480792  25.48 /tmp/zhwiki100.xml
-bzip3 1.5.1 -5          4, 4  26.3 MB/s  56.6 MB/s    25244042  25.24 /tmp/zhwiki100.xml
-kanzi 2.4 -7            4, 4  48.8 MB/s  64.2 MB/s    24769788  24.77 /tmp/zhwiki100.xml
-kanzi 2.4 -8            4, 4  11.8 MB/s  10.6 MB/s    22619348  22.62 /tmp/zhwiki100.xml
-kanzi 2.4 -9            4, 4  7.56 MB/s  6.81 MB/s    21432812  21.43 /tmp/zhwiki100.xml
+Compressor name I_Threads Compress. Decompress. Compr. size  Ratio Filename
+kanzi 2.5.0 -1         16  2238 MB/s  7863 MB/s    43085373  43.09 /tmp/zhwiki100.xml
+kanzi 2.5.0 -2         16  2756 MB/s  7618 MB/s    40192511  40.19 /tmp/zhwiki100.xml
+kanzi 2.5.0 -3         16  1616 MB/s  4723 MB/s    34420543  34.42 /tmp/zhwiki100.xml
+kanzi 2.5.0 -4         16  1006 MB/s  2119 MB/s    31845371  31.85 /tmp/zhwiki100.xml
+kanzi 2.5.0 -5         16   356 MB/s   804 MB/s    30248313  30.25 /tmp/zhwiki100.xml
+kanzi 2.5.0 -6         16   262 MB/s   459 MB/s    26668641  26.67 /tmp/zhwiki100.xml
+kanzi 2.5.0 -7         16  83.4 MB/s   139 MB/s    24769788  24.77 /tmp/zhwiki100.xml
+kanzi 2.5.0 -8         16  22.9 MB/s  21.8 MB/s    22619348  22.62 /tmp/zhwiki100.xml
+kanzi 2.5.0 -9         16  7.78 MB/s  7.51 MB/s    21433548  21.43 /tmp/zhwiki100.xml
+zstd 1.5.7 -1          16  7224 MB/s  2150 MB/s    46929277  46.93 /tmp/zhwiki100.xml
+zstd 1.5.7 -6          16  1463 MB/s  2128 MB/s    34601879  34.60 /tmp/zhwiki100.xml
+zstd 1.5.7 -12         16   154 MB/s  2081 MB/s    32189717  32.19 /tmp/zhwiki100.xml
+zstd 1.5.7 -22         16  2.77 MB/s  1482 MB/s    26212594  26.21 /tmp/zhwiki100.xml
+brotli 1.2.0 -1         1   360 MB/s   585 MB/s    42141701  42.14 /tmp/zhwiki100.xml
+brotli 1.2.0 -3         1   179 MB/s   628 MB/s    39162194  39.16 /tmp/zhwiki100.xml
+brotli 1.2.0 -6         1  80.4 MB/s   650 MB/s    31607429  31.61 /tmp/zhwiki100.xml
+brotli 1.2.0 -9         1  19.6 MB/s   675 MB/s    30342895  30.34 /tmp/zhwiki100.xml
+lzav 5.7 -1             1   608 MB/s  3319 MB/s    46367975  46.37 /tmp/zhwiki100.xml
+lzav 5.7 -2             1   121 MB/s  3549 MB/s    39352590  39.35 /tmp/zhwiki100.xml
+libdeflate 1.24 -1      1   297 MB/s  1114 MB/s    41584096  41.58 /tmp/zhwiki100.xml
+libdeflate 1.24 -3      1   199 MB/s  1106 MB/s    39725763  39.73 /tmp/zhwiki100.xml
+libdeflate 1.24 -6      1   141 MB/s  1105 MB/s    38677122  38.68 /tmp/zhwiki100.xml
+lizard 2.1 -19          1  17.6 MB/s  3064 MB/s    43538402  43.54 /tmp/zhwiki100.xml
+lizard 2.1 -29          1  4.04 MB/s  2517 MB/s    39889661  39.89 /tmp/zhwiki100.xml
+lizard 2.1 -39          1  16.7 MB/s  2493 MB/s    40361169  40.36 /tmp/zhwiki100.xml
+lizard 2.1 -47          1  8.86 MB/s  2046 MB/s    39100679  39.10 /tmp/zhwiki100.xml
+zlib-ng 2.2.5 -1        1   302 MB/s   686 MB/s    52599763  52.60 /tmp/zhwiki100.xml
+zlib-ng 2.2.5 -4        1   136 MB/s   708 MB/s    39958569  39.96 /tmp/zhwiki100.xml
+zlib-ng 2.2.5 -9        1  62.5 MB/s   721 MB/s    38180311  38.18 /tmp/zhwiki100.xml
+xz 5.8.1 -1            16   306 MB/s   179 MB/s    33649900  33.65 /tmp/zhwiki100.xml
+xz 5.8.1 -5            16  15.1 MB/s   213 MB/s    27608580  27.61 /tmp/zhwiki100.xml
+xz 5.8.1 -9            16  2.88 MB/s   210 MB/s    25512692  25.51 /tmp/zhwiki100.xml
+bsc 3.3.11 -m0 -e2     16  88.9 MB/s   165 MB/s    22390526  22.39 /tmp/zhwiki100.xml
+bsc 3.3.11 -m0 -e1     16  94.4 MB/s   202 MB/s    22536276  22.54 /tmp/zhwiki100.xml
+bsc 3.3.11 -m0 -e0     16  98.4 MB/s   216 MB/s    22930714  22.93 /tmp/zhwiki100.xml
 ```
 
 ## Multimedia
 
 ```
-Compressor name  C,D Threads Compress. Decompress. Compr. size  Ratio Filename
-lz4 1.10.0              1, 1  3584 MB/s  5648 MB/s   119271159  87.49 /tmp/polaroid.pnm
-lzav 4.22 -1            1, 1   511 MB/s  3284 MB/s   100716303  73.88 /tmp/polaroid.pnm
-kanzi 2.4 -1            4, 4   400 MB/s  4231 MB/s    89043775  65.32 /tmp/polaroid.pnm
-brotli 1.1.0 -2         1, 1   164 MB/s   344 MB/s    85967961  63.06 /tmp/polaroid.pnm
-lzav 4.22 -2            1, 1  97.7 MB/s  2861 MB/s    85054214  62.39 /tmp/polaroid.pnm
-zstd 1.5.7 -3           4, 1   880 MB/s  1004 MB/s    84304010  61.84 /tmp/polaroid.pnm
-kanzi 2.4 -2            4, 4   780 MB/s  2426 MB/s    84081413  61.68 /tmp/polaroid.pnm
-zstd 1.5.7 -9           4, 1   205 MB/s  1084 MB/s    72720775  53.34 /tmp/polaroid.pnm
-brotli 1.1.0 -6         1, 1  35.0 MB/s   344 MB/s    70388802  51.63 /tmp/polaroid.pnm
-brotli 1.1.0 -9         1, 1  11.1 MB/s   334 MB/s    67744026  49.69 /tmp/polaroid.pnm
-kanzi 2.4 -3            4, 4   314 MB/s  1517 MB/s    65803850  48.27 /tmp/polaroid.pnm
-zstd 1.5.7 -19          4, 1  17.6 MB/s   726 MB/s    62441879  45.80 /tmp/polaroid.pnm
-kanzi 2.4 -4            4, 4   233 MB/s   789 MB/s    57802301  42.40 /tmp/polaroid.pnm
-kanzi 2.4 -5            4, 4   116 MB/s   197 MB/s    51275976  37.61 /tmp/polaroid.pnm
-kanzi 2.4 -6            4, 4  78.5 MB/s  77.1 MB/s    47626556  34.94 /tmp/polaroid.pnm
-bsc 3.3.9 -m0 -e0       4, 4   131 MB/s   180 MB/s    47469296  34.82 /tmp/polaroid.pnm
-bsc 3.3.9 -m0 -e1       4, 4   115 MB/s   125 MB/s    46134092  33.84 /tmp/polaroid.pnm
-bzip3 1.5.1 -5          4, 4  24.0 MB/s  53.7 MB/s    43809195  32.14 /tmp/polaroid.pnm
-kanzi 2.4 -7            4, 4  59.6 MB/s  62.3 MB/s    43308731  31.77 /tmp/polaroid.pnm
-kanzi 2.4 -8            4, 4  11.2 MB/s  10.1 MB/s    43179539  31.67 /tmp/polaroid.pnm
-kanzi 2.4 -9            4, 4  8.00 MB/s  7.24 MB/s    41954148  30.78 /tmp/polaroid.pnm
+Compressor name I_Threads Compress. Decompress. Compr. size  Ratio Filename
+kanzi 2.5.0 -1         16  2041 MB/s  7691 MB/s    89433201  65.60 /tmp/polaroid.pnm
+kanzi 2.5.0 -2         16  2617 MB/s  6308 MB/s    84059533  61.66 /tmp/polaroid.pnm
+kanzi 2.5.0 -3         16  1264 MB/s  4791 MB/s    65904597  48.34 /tmp/polaroid.pnm
+kanzi 2.5.0 -4         16   746 MB/s  1692 MB/s    57802365  42.40 /tmp/polaroid.pnm
+kanzi 2.5.0 -5         16   392 MB/s   701 MB/s    51282184  37.62 /tmp/polaroid.pnm
+kanzi 2.5.0 -6         16   302 MB/s   394 MB/s    47626556  34.94 /tmp/polaroid.pnm
+kanzi 2.5.0 -7         16   102 MB/s   139 MB/s    43308731  31.77 /tmp/polaroid.pnm
+kanzi 2.5.0 -8         16  23.6 MB/s  22.7 MB/s    43179539  31.67 /tmp/polaroid.pnm
+kanzi 2.5.0 -9         16  8.81 MB/s  8.48 MB/s    41955392  30.78 /tmp/polaroid.pnm
+zstd 1.5.7 -1          16  7013 MB/s  2025 MB/s   109854691  80.58 /tmp/polaroid.pnm
+zstd 1.5.7 -6          16  1315 MB/s  1808 MB/s    73910589  54.22 /tmp/polaroid.pnm
+zstd 1.5.7 -12         16   135 MB/s  1649 MB/s    69691050  51.12 /tmp/polaroid.pnm
+zstd 1.5.7 -22         16  3.85 MB/s  1004 MB/s    59548934  43.68 /tmp/polaroid.pnm
+brotli 1.2.0 -1         1   305 MB/s   448 MB/s    88903028  65.21 /tmp/polaroid.pnm
+brotli 1.2.0 -3         1   157 MB/s   460 MB/s    85595395  62.79 /tmp/polaroid.pnm
+brotli 1.2.0 -6         1  62.5 MB/s   464 MB/s    70097263  51.42 /tmp/polaroid.pnm
+brotli 1.2.0 -9         1  11.6 MB/s   458 MB/s    66580913  48.84 /tmp/polaroid.pnm
+lzav 5.7 -1             1   536 MB/s  3288 MB/s    98140477  71.99 /tmp/polaroid.pnm
+lzav 5.7 -2             1  92.2 MB/s  3097 MB/s    83534303  61.28 /tmp/polaroid.pnm
+libdeflate 1.24 -1      1   224 MB/s   807 MB/s    88570732  64.97 /tmp/polaroid.pnm
+libdeflate 1.24 -3      1   146 MB/s   732 MB/s    80278938  58.89 /tmp/polaroid.pnm
+libdeflate 1.24 -6      1   116 MB/s   716 MB/s    79661452  58.44 /tmp/polaroid.pnm
+lizard 2.1 -19          1  28.2 MB/s  2648 MB/s    90491136  66.38 /tmp/polaroid.pnm
+lizard 2.1 -29          1  5.81 MB/s  2317 MB/s    90662769  66.51 /tmp/polaroid.pnm
+lizard 2.1 -39          1  26.8 MB/s  2154 MB/s    81898054  60.08 /tmp/polaroid.pnm 
+lizard 2.1 -47          1  9.79 MB/s  1756 MB/s    82034381  60.18 /tmp/polaroid.pnm
+zlib-ng 2.2.5 -1        1   221 MB/s   585 MB/s   107946469  79.18 /tmp/polaroid.pnm
+zlib-ng 2.2.5 -4        1   111 MB/s   584 MB/s    87278781  64.02 /tmp/polaroid.pnm
+zlib-ng 2.2.5 -9        1  55.4 MB/s   608 MB/s    76642031  56.22 /tmp/polaroid.pnm
+xz 5.8.1 -1            16   203 MB/s   124 MB/s    65953996  48.38 /tmp/polaroid.pnm
+xz 5.8.1 -5            16  15.0 MB/s   129 MB/s    55678884  40.84 /tmp/polaroid.pnm
+xz 5.8.1 -9            16  3.44 MB/s   128 MB/s    54907448  40.28 /tmp/polaroid.pnm
+bsc 3.3.11 -m0 -e2     16  84.7 MB/s   117 MB/s    43278982  31.75 /tmp/polaroid.pnm
+bsc 3.3.11 -m0 -e1     16  91.3 MB/s   137 MB/s    43795272  32.13 /tmp/polaroid.pnm
+bsc 3.3.11 -m0 -e0     16  99.3 MB/s   146 MB/s    45099848  33.08 /tmp/polaroid.pnm
 
 
-Compressor name  C,D Threads Compress. Decompress. Compr. size  Ratio Filename
-lz4 1.10.0              1, 1 38323 MB/s 45720 MB/s    19675533  99.37 /tmp/Chopin.wav
-lzav 4.22 -1            1, 1 19860 MB/s 49306 MB/s    19604967  99.01 /tmp/Chopin.wav
-kanzi 2.4 -1            4, 4  2935 MB/s  5191 MB/s    19550540  98.74 /tmp/Chopin.wav
-lzav 4.22 -2            1, 1   184 MB/s 21094 MB/s    19504527  98.50 /tmp/Chopin.wav
-kanzi 2.4 -2            4, 4  1268 MB/s  2050 MB/s    16713209  84.41 /tmp/Chopin.wav
-brotli 1.1.0 -2         1, 1   352 MB/s   298 MB/s    16710744  84.40 /tmp/Chopin.wav
-zstd 1.5.7 -3           4, 1  2364 MB/s  1404 MB/s    16693810  84.31 /tmp/Chopin.wav
-zstd 1.5.7 -9           4, 1   540 MB/s  1344 MB/s    16672841  84.20 /tmp/Chopin.wav
-brotli 1.1.0 -6         1, 1   115 MB/s   308 MB/s    16639934  84.04 /tmp/Chopin.wav
-zstd 1.5.7 -19          4, 4  32.2 MB/s   850 MB/s    16605746  83.86 /tmp/Chopin.wav
-brotli 1.1.0 -9         1, 1  14.4 MB/s   312 MB/s    16584053  83.76 /tmp/Chopin.wav
-kanzi 2.4 -5            4, 4  54.6 MB/s  88.2 MB/s    15820855  79.90 /tmp/Chopin.wav
-bsc 3.3.9 -m0 -e0       4, 4  46.6 MB/s  61.5 MB/s    15335290  77.45 /tmp/Chopin.wav
-kanzi 2.4 -6            4, 4  29.9 MB/s  37.2 MB/s    15270975  77.12 /tmp/Chopin.wav
-bsc 3.3.9 -m0 -e1       4, 4  44.1 MB/s  37.2 MB/s    15176748  76.65 /tmp/Chopin.wav
-bzip3 1.5.1 -5          3, 4  15.8 MB/s  22.9 MB/s    14729731  74.39 /tmp/Chopin.wav
-kanzi 2.4 -7            4, 4  15.5 MB/s  13.2 MB/s    14279062  72.11 /tmp/Chopin.wav
-kanzi 2.4 -3            4, 4   226 MB/s  1193 MB/s    13839314  69.89 /tmp/Chopin.wav
-kanzi 2.4 -4            4, 4   525 MB/s   586 MB/s    11970309  60.45 /tmp/Chopin.wav
-kanzi 2.4 -8            4, 4  4.13 MB/s  3.70 MB/s    11567748  58.42 /tmp/Chopin.wav
-kanzi 2.4 -9            4, 4  2.70 MB/s  2.46 MB/s    10606046  53.56 /tmp/Chopin.wav
-
+Compressor name I_Threads Compress. Decompress. Compr. size  Ratio Filename
+kanzi 2.5.0 -1         16  4219 MB/s  3506 MB/s    19549969  98.73 /tmp/Chopin.wav
+kanzi 2.5.0 -2         16  2255 MB/s  2998 MB/s    16712799  84.41 /tmp/Chopin.wav
+kanzi 2.5.0 -3         16   583 MB/s  2063 MB/s    13921683  70.31 /tmp/Chopin.wav
+kanzi 2.5.0 -4         16   842 MB/s   968 MB/s    11970313  60.45 /tmp/Chopin.wav
+kanzi 2.5.0 -5         16  93.4 MB/s   187 MB/s    15821216  79.90 /tmp/Chopin.wav
+kanzi 2.5.0 -6         16  32.5 MB/s  52.6 MB/s    15270975  77.12 /tmp/Chopin.wav
+kanzi 2.5.0 -7         16  14.0 MB/s  16.4 MB/s    14279062  72.11 /tmp/Chopin.wav
+kanzi 2.5.0 -8         16  4.38 MB/s  3.95 MB/s    11567748  58.42 /tmp/Chopin.wav
+kanzi 2.5.0 -9         16  2.27 MB/s  2.15 MB/s    10605986  53.56 /tmp/Chopin.wav
+zstd 1.5.7 -1          16  8721 MB/s  2454 MB/s    16731455  84.50 /tmp/Chopin.wav
+zstd 1.5.7 -6          16   687 MB/s  2264 MB/s    16685221  84.27 /tmp/Chopin.wav
+zstd 1.5.7 -12         16  79.1 MB/s  1948 MB/s    16510127  83.38 /tmp/Chopin.wav
+zstd 1.5.7 -22         16  8.06 MB/s  1618 MB/s    16677215  84.23 /tmp/Chopin.wav
+brotli 1.2.0 -1         1   567 MB/s   370 MB/s    16742564  84.56 /tmp/Chopin.wav
+brotli 1.2.0 -3         1   380 MB/s   369 MB/s    16702083  84.35 /tmp/Chopin.wav
+brotli 1.2.0 -6         1   209 MB/s   371 MB/s    16640449  84.04 /tmp/Chopin.wav
+brotli 1.2.0 -9         1  9.75 MB/s   368 MB/s    16576587  83.72 /tmp/Chopin.wav
+lzav 5.7 -1             1 19477 MB/s 44028 MB/s    19601737  99.00 /tmp/Chopin.wav
+lzav 5.7 -2             1   121 MB/s 20611 MB/s    19485052  98.41 /tmp/Chopin.wav
+libdeflate 1.24 -1      1   219 MB/s   802 MB/s    16711054  84.40 /tmp/Chopin.wav
+libdeflate 1.24 -3      1   147 MB/s   755 MB/s    16736521  84.53 /tmp/Chopin.wav
+libdeflate 1.24 -6      1   136 MB/s   735 MB/s    16773880  84.71 /tmp/Chopin.wav
+lizard 2.1 -19          1  68.0 MB/s 35203 MB/s    19475741  98.36 /tmp/Chopin.wav
+lizard 2.1 -29          1  12.5 MB/s 35755 MB/s    19482071  98.39 /tmp/Chopin.wav
+lizard 2.1 -39          1  66.9 MB/s  8454 MB/s    18735655  94.62 /tmp/Chopin.wav
+lizard 2.1 -47          1  19.9 MB/s  9191 MB/s    19074499  96.33 /tmp/Chopin.wav
+zlib-ng 2.2.5 -1        1   171 MB/s   644 MB/s    20696293 104.52 /tmp/Chopin.wav
+zlib-ng 2.2.5 -4        1   101 MB/s   598 MB/s    16697091  84.33 /tmp/Chopin.wav
+zlib-ng 2.2.5 -9        1  51.5 MB/s   502 MB/s    16849099  85.09 /tmp/Chopin.wav
+xz 5.8.1 -1            16  53.3 MB/s  71.1 MB/s    15953440  80.57 /tmp/Chopin.wav
+xz 5.8.1 -5            16  4.96 MB/s  74.1 MB/s    14435384  72.90 /tmp/Chopin.wav
+xz 5.8.1 -9            16  5.30 MB/s  73.2 MB/s    14372020  72.58 /tmp/Chopin.wav
+bsc 3.3.11 -m0 -e2     16  57.6 MB/s   100 MB/s    14722566  74.35 /tmp/Chopin.wav
+bsc 3.3.11 -m0 -e1     16  63.8 MB/s   147 MB/s    14858176  75.04 /tmp/Chopin.wav
+bsc 3.3.11 -m0 -e0     16  70.8 MB/s   173 MB/s    15040780  75.96 /tmp/Chopin.wav
 ```
 
 ## Mixed data
 
 ```
-Compressor name  C,D Threads Compress. Decompress. Compr. size  Ratio Filename
-lz4 1.10.0              4, 1  3413 MB/s  5274 MB/s   304155719  29.73 /tmp/linux-5.10.236.tar
-lzav 4.22 -1            1, 1   907 MB/s  5315 MB/s   247991269  24.24 /tmp/linux-5.10.236.tar
-kanzi 2.4 -1            4, 4  1116 MB/s  6985 MB/s   225052056  22.00 /tmp/linux-5.10.236.tar
-lzav 4.22 -2            1, 1   253 MB/s  5791 MB/s   203544745  19.90 /tmp/linux-5.10.236.tar
-kanzi 2.4 -2            4, 4  1322 MB/s  4977 MB/s   183612654  17.95 /tmp/linux-5.10.236.tar
-brotli 1.1.0 -2         1, 1   304 MB/s   856 MB/s   181686800  17.76 /tmp/linux-5.10.236.tar
-zstd 1.5.7 -3           4, 1  2227 MB/s  2081 MB/s   175993497  17.20 /tmp/linux-5.10.236.tar
-kanzi 2.4 -3            4, 4   503 MB/s  1416 MB/s   164832278  16.11 /tmp/linux-5.10.236.tar
-zstd 1.5.7 -9           4, 1   417 MB/s  2357 MB/s   149569888  14.62 /tmp/linux-5.10.236.tar
-kanzi 2.4 -4            4, 4   383 MB/s   946 MB/s   148792375  14.55 /tmp/linux-5.10.236.tar
-brotli 1.1.0 -6         1, 1  95.0 MB/s   997 MB/s   146289852  14.30 /tmp/linux-5.10.236.tar
-kanzi 2.4 -5            4, 4   160 MB/s   296 MB/s   145512525  14.23 /tmp/linux-5.10.236.tar
-brotli 1.1.0 -9         1, 1  41.9 MB/s  1043 MB/s   141440824  13.83 /tmp/linux-5.10.236.tar
-bsc 3.3.9 -m3 -e1       4, 4   374 MB/s   170 MB/s   138855536  13.57 /tmp/linux-5.10.236.tar
-zstd 1.5.7 -19          4, 1  21.1 MB/s  2235 MB/s   132877529  12.99 /tmp/linux-5.10.236.tar
-kanzi 2.4 -6            4, 4  92.2 MB/s   140 MB/s   124917197  12.21 /tmp/linux-5.10.236.tar
-kanzi 2.4 -7            4, 4  87.8 MB/s   124 MB/s   121301239  11.86 /tmp/linux-5.10.236.tar
-bzip3 1.5.1 -5          4, 4  41.4 MB/s   113 MB/s   120219436  11.75 /tmp/linux-5.10.236.tar
-bsc 3.3.9 -m0 -e2       4, 4   158 MB/s   192 MB/s   118726800  11.61 /tmp/linux-5.10.236.tar
-kanzi 2.4 -8            4, 4  26.8 MB/s  24.7 MB/s    94184625   9.21 /tmp/linux-5.10.236.tar
-kanzi 2.4 -9            4, 4  19.2 MB/s  19.2 MB/s    89131678   8.71 /tmp/linux-5.10.236.tar
+Compressor name I_Threads Compress. Decompress. Compr. size  Ratio Filename
+kanzi 2.4.0 -1         16  2837 MB/s  9023 MB/s   239048283  20.95 /tmp/linux-5.15.180.tar
+kanzi 2.4.0 -2         16  4371 MB/s  8645 MB/s   194341826  17.04 /tmp/linux-5.15.180.tar
+kanzi 2.4.0 -3         16  1739 MB/s  4669 MB/s   174635066  15.31 /tmp/linux-5.15.180.tar
+kanzi 2.4.0 -4         16  1504 MB/s  2617 MB/s   158165052  13.86 /tmp/linux-5.15.180.tar
+kanzi 2.5.0 -1         16  5300 MB/s 12320 MB/s   232005856  20.34 /tmp/linux-5.15.180.tar
+kanzi 2.5.0 -2         16  5679 MB/s 12067 MB/s   193120887  16.93 /tmp/linux-5.15.180.tar
+kanzi 2.5.0 -3         16  2643 MB/s  5687 MB/s   171775295  15.06 /tmp/linux-5.15.180.tar
+kanzi 2.5.0 -4         16  1685 MB/s  2807 MB/s   157970397  13.85 /tmp/linux-5.15.180.tar
+zstd 1.5.7 -1          16 10096 MB/s  3325 MB/s   208218344  18.25 /tmp/linux-5.15.180.tar
+zstd 1.5.7 -3          16  6802 MB/s  3213 MB/s   184367243  16.16 /tmp/linux-5.15.180.tar
+zstd 1.5.7 -9          16  1367 MB/s  3457 MB/s   153301030  13.44 /tmp/linux-5.15.180.tar
+brotli 1.2.0 -1         1   626 MB/s  1042 MB/s   221370882  19.40 /tmp/linux-5.15.180.tar
+brotli 1.2.0 -3         1   314 MB/s  1259 MB/s   184491823  16.17 /tmp/linux-5.15.180.tar
+brotli 1.2.0 -6         1   136 MB/s  1424 MB/s   150667528  13.21 /tmp/linux-5.15.180.tar
+lzav 5.7 -1             1   967 MB/s  5664 MB/s   248960798  21.82 /tmp/linux-5.15.180.tar
+lzav 5.7 -2             1   237 MB/s  5947 MB/s   203542315  17.84 /tmp/linux-5.15.180.tar
+libdeflate 1.24 -1      1   532 MB/s  2402 MB/s   226811615  19.88 /tmp/linux-5.15.180.tar
+libdeflate 1.24 -3      1   373 MB/s  2600 MB/s   213012469  18.67 /tmp/linux-5.15.180.tar
+libdeflate 1.24 -6      1   228 MB/s  2592 MB/s   198677866  17.42 /tmp/linux-5.15.180.tar
+lizard 2.1 -19          1  7.14 MB/s  4088 MB/s   232900378  20.42 /tmp/linux-5.15.180.tar
+lizard 2.1 -29          1  4.01 MB/s  3963 MB/s   182942618  16.04 /tmp/linux-5.15.180.tar
+lizard 2.1 -39          1  6.95 MB/s  3331 MB/s   207334135  18.17 /tmp/linux-5.15.180.tar
+lizard 2.1 -47          1  15.1 MB/s  3003 MB/s   176830917  15.50 /tmp/linux-5.15.180.tar
+zlib-ng 2.2.5 -1        1   516 MB/s  1087 MB/s   307482898  26.95 /tmp/linux-5.15.180.tar
+zlib-ng 2.2.5 -4        1   231 MB/s  1226 MB/s   208093586  18.24 /tmp/linux-5.15.180.tar
+zlib-ng 2.2.5 -9        1  77.2 MB/s  1270 MB/s   196188695  17.20 /tmp/linux-5.15.180.tar
 
 
-Compressor name  C,D Threads Compress. Decompress. Compr. size  Ratio Filename
-lz4 1.10.0              4, 1  3369 MB/s  5723 MB/s   100930264  47.61 /tmp/silesia.tar
-lzav 4.22 -1            1, 1   802 MB/s  4655 MB/s    87717578  41.38 /tmp/silesia.tar
-kanzi 2.4 -1            4, 4   675 MB/s  5758 MB/s    80245852  37.86 /tmp/silesia.tar
-zstd 1.5.7 -2           4, 1  2051 MB/s  1620 MB/s    69557924  32.81 /tmp/silesia.tar
-kanzi 2.4 -2            4, 4  1011 MB/s  3490 MB/s    68860095  32.49 /tmp/silesia.tar
-brotli 1.1.0 -2         1, 1   250 MB/s   577 MB/s    68298004  32.22 /tmp/silesia.tar
-zstd 1.5.7 -4           4, 1  1471 MB/s  1570 MB/s    65437636  30.87 /tmp/silesia.tar
-brotli 1.1.0 -4         1, 1   165 MB/s   621 MB/s    65054509  30.69 /tmp/silesia.tar
-kanzi 2.4 -3            4, 4   444 MB/s  1577 MB/s    64266932  30.32 /tmp/silesia.tar
-zstd 1.5.7 -6           4, 1   576 MB/s  1556 MB/s    61446741  28.99 /tmp/silesia.tar
-zstd 1.5.7 -9           4, 1   291 MB/s  1762 MB/s    59560121  28.10 /tmp/silesia.tar
-kanzi 2.4 -4            4, 4   303 MB/s   834 MB/s    61131550  28.84 /tmp/silesia.tar
-brotli 1.1.0 -6         1, 1  56.9 MB/s   634 MB/s    58785023  27.73 /tmp/silesia.tar
-xz 5.6.3 -1             1, 1  35.1 MB/s   121 MB/s    58530096  27.61 /tmp/silesia.tar
-brotli 1.1.0 -9         1, 1  20.8 MB/s   655 MB/s    57246954  27.01 /tmp/silesia.tar
-zstd 1.5.7 -d22 -16     4, 4  26.1 MB/s  1720 MB/s    55903025  26.37 /tmp/silesia.tar
-zstd 1.5.7 -d22 -22     4, 4  15.8 MB/s  1444 MB/s    54267560  25.60 /tmp/silesia.tar
-kanzi 2.4 -5            4, 4   104 MB/s   200 MB/s    54025584  25.49 /tmp/silesia.tar
-xz 5.6.3 -9             1, 1  5.44 MB/s   133 MB/s    50165370  23.67 /tmp/silesia.tar
-kanzi 2.4 -6            4, 4  70.5 MB/s  96.4 MB/s    49521388  23.36 /tmp/silesia.tar
-bsc 3.3.9 -m0 -e0       4, 4   142 MB/s   208 MB/s    49299506  23.26 /tmp/silesia.tar
-bsc 3.3.9 -m0 -e2       4, 4  99.3 MB/s   105 MB/s    47726588  22.52 /tmp/silesia.tar
-bzip3 1.5.1 -5          4, 4  31.6 MB/s  70.8 MB/s    47631364  22.47 /tmp/silesia.tar
-kanzi 2.4 -7            4, 4  56.7 MB/s  66.7 MB/s    47312768  22.32 /tmp/silesia.tar
-kanzi 2.4 -8            4, 4  14.0 MB/s  13.0 MB/s    43260250  20.41 /tmp/silesia.tar
-kanzi 2.4 -9            4, 4  10.8 MB/s  10.1 MB/s    41858026  19.75 /tmp/silesia.tar
+Compressor name I_Threads Compress. Decompress. Compr. size  Ratio Filename
+kanzi 2.4.0 -1         16  1427 MB/s  7250 MB/s    80245852  37.86 /tmp/silesia.tar
+kanzi 2.4.0 -2         16  2828 MB/s  6205 MB/s    68860095  32.49 /tmp/silesia.tar
+kanzi 2.4.0 -3         16  1124 MB/s  3554 MB/s    64266932  30.32 /tmp/silesia.tar
+kanzi 2.4.0 -4         16   853 MB/s  1875 MB/s    61131550  28.84 /tmp/silesia.tar
+kanzi 2.5.0 -1         16  2825 MB/s 10381 MB/s    79331047  37.43 /tmp/silesia.tar
+kanzi 2.5.0 -2         16  3545 MB/s  9755 MB/s    68616617  32.37 /tmp/silesia.tar
+kanzi 2.5.0 -3         16  1915 MB/s  5185 MB/s    63966790  30.18 /tmp/silesia.tar
+kanzi 2.5.0 -4         16  1078 MB/s  2032 MB/s    61183753  28.87 /tmp/silesia.tar
+kanzi 2.5.0 -5         16   391 MB/s   899 MB/s    53853698  25.41 /tmp/silesia.tar
+kanzi 2.5.0 -6         16   222 MB/s   404 MB/s    49472080  23.34 /tmp/silesia.tar
+kanzi 2.5.0 -7         16   164 MB/s   240 MB/s    47330418  22.33 /tmp/silesia.tar
+kanzi 2.5.0 -8         16  44.9 MB/s  42.4 MB/s    42962909  20.27 /tmp/silesia.tar
+kanzi 2.5.0 -9         16  17.3 MB/s  16.8 MB/s    41520666  19.59 /tmp/silesia.tar
+zstd 1.5.7 -1          16  7968 MB/s  2628 MB/s    73295315  34.58 /tmp/silesia.tar
+zstd 1.5.7 -3          16  3474 MB/s  2397 MB/s    66219029  31.24 /tmp/silesia.tar
+zstd 1.5.7 -9          16   755 MB/s  2579 MB/s    59233477  27.95 /tmp/silesia.tar
+brotli 1.2.0 -1         1   469 MB/s   649 MB/s    73441675  34.65 /tmp/silesia.tar
+brotli 1.2.0 -3         1   226 MB/s   746 MB/s    67382591  31.79 /tmp/silesia.tar
+brotli 1.2.0 -6         1  93.6 MB/s   822 MB/s    58486894  27.59 /tmp/silesia.tar
+lzav 5.7 -1             1   871 MB/s  4952 MB/s    84635857  39.93 /tmp/silesia.tar
+lzav 5.7 -2             1   166 MB/s  4902 MB/s    74453774  35.13 /tmp/silesia.tar
+libdeflate 1.24 -1      1   385 MB/s  1468 MB/s    73502010  34.68 /tmp/silesia.tar
+libdeflate 1.24 -3      1   259 MB/s  1510 MB/s    70171983  33.11 /tmp/silesia.tar
+libdeflate 1.24 -6      1   166 MB/s  1523 MB/s    67511937  31.85 /tmp/silesia.tar
+lizard 2.1 -19          1  9.51 MB/s  3847 MB/s    77415215  36.52 /tmp/silesia.tar
+lizard 2.1 -29          1  4.33 MB/s  3317 MB/s    68698127  32.41 /tmp/silesia.tar
+lizard 2.1 -39          1  9.13 MB/s  2942 MB/s    69810590  32.94 /tmp/silesia.tar
+lizard 2.1 -47          1  11.6 MB/s  2390 MB/s    63701067  30.05 /tmp/silesia.tar
+zlib-ng 2.2.5 -1        1   378 MB/s   859 MB/s    94128591  44.41 /tmp/silesia.tar
+zlib-ng 2.2.5 -4        1   163 MB/s   914 MB/s    70320980  33.18 /tmp/silesia.tar
+zlib-ng 2.2.5 -9        1  47.5 MB/s   941 MB/s    67587066  31.89 /tmp/silesia.tar
+xz 5.8.1 -1            16   342 MB/s   199 MB/s    58767788  27.73 /tmp/silesia.tar
+xz 5.8.1 -5            16  30.9 MB/s   228 MB/s    50262232  23.71 /tmp/silesia.tar
+xz 5.8.1 -9            16  5.01 MB/s   230 MB/s    48802564  23.02 /tmp/silesia.tar
+bsc 3.3.11 -m0 -e2     16  92.4 MB/s   171 MB/s    48751496  23.00 /tmp/silesia.tar
+bsc 3.3.11 -m0 -e1     16  98.5 MB/s   204 MB/s    49302466  23.26 /tmp/silesia.tar
+bsc 3.3.11 -m0 -e0     16   104 MB/s   225 MB/s    50272966  23.72 /tmp/silesia.tar
 ```
 
 ## DNA
 
 ```
-Compressor name  C,D Threads Compress. Decompress. Compr. size  Ratio Filename
-lz4 1.10.0              4, 1  2536 MB/s  3381 MB/s   429579611  45.32 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-kanzi 2.4 -1            4, 4  1483 MB/s  5406 MB/s   337622411  35.62 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-lzav 4.22 -1            1, 1   692 MB/s  4992 MB/s   304140071  32.08 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-lzav 4.22 -2            1, 1   270 MB/s  5241 MB/s   236059393  24.90 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-brotli 1.1.0 -2         1, 1   232 MB/s   571 MB/s   229720774  24.23 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-zstd 1.5.7 -3           4, 1  2232 MB/s  1694 MB/s   152643296  16.10 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-zstd 1.5.7 -9           4, 1   398 MB/s  1896 MB/s   141364224  14.91 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-kanzi 2.4 -2            4, 4   781 MB/s  4454 MB/s   130144315  13.73 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-brotli 1.1.0 -6         1, 1  59.7 MB/s  1027 MB/s   124640937  13.15 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-kanzi 2.4 -3            4, 4   556 MB/s  4516 MB/s   121948088  12.86 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-kanzi 2.4 -4            4, 4   414 MB/s  1945 MB/s   118485641  12.50 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-brotli 1.1.0 -9         1, 1  16.9 MB/s  1249 MB/s   101153353  10.67 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-kanzi 2.4 -5            4, 4   107 MB/s   239 MB/s    98505969  10.39 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-kanzi 2.4 -6            4, 4  80.2 MB/s   141 MB/s    84251532   8.89 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-bsc 3.3.9 -m0 -e0       4, 4   182 MB/s   298 MB/s    83780886   8.84 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-bzip3 1.5.1 -5          4, 4  30.2 MB/s  61.8 MB/s    83400126   8.80 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-bsc 3.3.9 -m0 -e1       4, 4   174 MB/s   251 MB/s    81870280   8.64 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-zstd 1.5.7 -19          4, 1  13.0 MB/s  2390 MB/s    79287270   8.36 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-kanzi 2.4 -7            4, 4  62.3 MB/s   110 MB/s    77255347   8.15 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-kanzi 2.4 -8            4, 4  27.5 MB/s  25.0 MB/s    73786715   7.78 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
-kanzi 2.4 -9            4, 4  20.5 MB/s  18.8 MB/s    66596245   7.02 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+Compressor name I_Threads Compress. Decompress. Compr. size  Ratio Filename
+zxc 0.7.2 -5            1  51.7 MB/s  6426 MB/s   257489942  27.16 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+kanzi 2.5.0 -1         16  5574 MB/s 11137 MB/s   318435198  33.59 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+kanzi 2.5.0 -2         16  3981 MB/s  8271 MB/s   127353986  13.43 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+kanzi 2.5.0 -3         16  3189 MB/s  8183 MB/s   118017064  12.45 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+kanzi 2.5.0 -4         16  1451 MB/s  2804 MB/s   118485714  12.50 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+kanzi 2.5.0 -5         16   386 MB/s   946 MB/s    98507418  10.39 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+kanzi 2.5.0 -6         16   300 MB/s   702 MB/s    84251532   8.89 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+kanzi 2.5.0 -7         16   184 MB/s   368 MB/s    77255347   8.15 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+kanzi 2.5.0 -8         16  89.4 MB/s  86.7 MB/s    73786715   7.78 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+kanzi 2.5.0 -9         16  59.1 MB/s  58.5 MB/s    66593605   7.02 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+zstd 1.5.7 -1          16  8470 MB/s  2365 MB/s   179326989  18.92 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+zstd 1.5.7 -6          16  2315 MB/s  2513 MB/s   158379209  16.71 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+zstd 1.5.7 -12         16   815 MB/s  3208 MB/s   114267916  12.05 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+zstd 1.5.7 -22         16  3.40 MB/s  3020 MB/s    47288082   4.99 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+brotli 1.2.0 -1         1   533 MB/s   826 MB/s   237674326  25.07 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+brotli 1.2.0 -3         1   223 MB/s   890 MB/s   206872216  21.82 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+brotli 1.2.0 -6         1  97.0 MB/s  1380 MB/s   119443702  12.60 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+lzav 5.7 -1             1   947 MB/s  5603 MB/s   275759824  29.09 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+lzav 5.7 -2             1   275 MB/s  5430 MB/s   217161466  22.91 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+libdeflate 1.24 -1      1   489 MB/s  1621 MB/s   295703098  31.19 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+libdeflate 1.24 -3      1   252 MB/s  2457 MB/s   239242976  25.24 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+libdeflate 1.24 -6      1   130 MB/s  2413 MB/s   205394912  21.67 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+lizard 2.1 -19          1  6.88 MB/s  3546 MB/s   194639562  20.53 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+bsc 3.3.11 -m0 -e2     16   108 MB/s   214 MB/s    43885668   4.63 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+bsc 3.3.11 -m0 -e1     16   109 MB/s   221 MB/s    44085878   4.65 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
+bsc 3.3.11 -m0 -e0     16   108 MB/s   223 MB/s    45146256   4.76 /tmp/SILVA_123_SSURef_Nr99_tax_silva.fasta
 
 ```
