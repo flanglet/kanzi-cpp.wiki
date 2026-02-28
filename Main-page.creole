@@ -63,15 +63,16 @@ Description:
 Usage
 
 {{{
-Kanzi 2.4.0 (c) Frederic Langlet
+Kanzi 2.5.0 (c) Frederic Langlet
 
-Usage: kanzi [-c|-d] [flags and files in any order]
+Usage: kanzi [-c|-d|-y] [flags and files in any order]
 
-Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
-         Neal Burns, Fabian Giesen, Jarek Duda, Ilya Grebnov
+Options
 
    -h, --help
-        Display this message
+        Display this message.
+        Use in conjunction with -c to print information for compression,
+        or -d to print information for decompression.
 
    -c, --compress
         Compress mode
@@ -79,11 +80,15 @@ Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
    -d, --decompress
         Decompress mode
 
+   -y, --info
+        Info mode: display information about compressed files
+
    -i, --input=<inputName>
-        Mandatory name of the input file or directory or 'stdin'
+        Name of the input file or directory or 'stdin'
         When the source is a directory, all files in it will be processed.
         Provide /. at the end of the directory name to avoid recursion
         (EG: myDir/. => no recursion)
+        If this option is not provided, kanzi reads data from stdin.
 
    -o, --output=<outputName>
         Optional name of the output file or 'none' or 'stdout'.
@@ -91,26 +96,28 @@ Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
    -j, --jobs=<jobs>
         Maximum number of jobs the program may start concurrently
         If 0 is provided, use all available cores (maximum is 64).
-        (default is half of available cores).
+        Default is half of available cores (4 on this machine).
 
    -v, --verbose=<level>
         0=silent, 1=default, 2=display details, 3=display configuration,
         4=display block size and timings, 5=display extra information
-        Verbosity is reduced to 1 when files are processed concurrently
-        Verbosity is reduced to 0 when the output is 'stdout'
+        Verbosity is reduced to 1 when files are processed concurrently.
+        Verbosity is reduced to 0 when the output is 'stdout'.
 
    -f, --force
         Overwrite the output file if it already exists
 
-   --rm
-        Remove the input file after successful (de)compression.
-        If the input is a folder, all processed files under the folder are removed.
+   --skip-links
+        Do not follow links
 
-   --no-link
-        Skip links
-
-   --no-dot-file
+   --skip-dot-files
         Skip dot files
+
+
+Credits
+
+   Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
+   Neal Burns, Fabian Giesen, Jarek Duda, Ilya Grebnov
 }}}
 
 Type {{{kanzi -c -h}}} or {{{kanzi -d -h}}} to get help specific to compression or decompression.
