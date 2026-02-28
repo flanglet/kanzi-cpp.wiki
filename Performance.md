@@ -174,32 +174,39 @@ bsc 3.3.11 -m0 -e0     16  70.8 MB/s   173 MB/s    15040780  75.96 /tmp/Chopin.w
 
 ```
 Compressor name I_Threads Compress. Decompress. Compr. size  Ratio Filename
-kanzi 2.4.0 -1         16  2837 MB/s  9023 MB/s   239048283  20.95 /tmp/linux-5.15.180.tar
-kanzi 2.4.0 -2         16  4371 MB/s  8645 MB/s   194341826  17.04 /tmp/linux-5.15.180.tar
-kanzi 2.4.0 -3         16  1739 MB/s  4669 MB/s   174635066  15.31 /tmp/linux-5.15.180.tar
-kanzi 2.4.0 -4         16  1504 MB/s  2617 MB/s   158165052  13.86 /tmp/linux-5.15.180.tar
-kanzi 2.5.0 -1         16  5300 MB/s 12320 MB/s   232005856  20.34 /tmp/linux-5.15.180.tar
-kanzi 2.5.0 -2         16  5679 MB/s 12067 MB/s   193120887  16.93 /tmp/linux-5.15.180.tar
-kanzi 2.5.0 -3         16  2643 MB/s  5687 MB/s   171775295  15.06 /tmp/linux-5.15.180.tar
-kanzi 2.5.0 -4         16  1685 MB/s  2807 MB/s   157970397  13.85 /tmp/linux-5.15.180.tar
-zstd 1.5.7 -1          16 10096 MB/s  3325 MB/s   208218344  18.25 /tmp/linux-5.15.180.tar
-zstd 1.5.7 -3          16  6802 MB/s  3213 MB/s   184367243  16.16 /tmp/linux-5.15.180.tar
-zstd 1.5.7 -9          16  1367 MB/s  3457 MB/s   153301030  13.44 /tmp/linux-5.15.180.tar
-brotli 1.2.0 -1         1   626 MB/s  1042 MB/s   221370882  19.40 /tmp/linux-5.15.180.tar
-brotli 1.2.0 -3         1   314 MB/s  1259 MB/s   184491823  16.17 /tmp/linux-5.15.180.tar
-brotli 1.2.0 -6         1   136 MB/s  1424 MB/s   150667528  13.21 /tmp/linux-5.15.180.tar
-lzav 5.7 -1             1   967 MB/s  5664 MB/s   248960798  21.82 /tmp/linux-5.15.180.tar
-lzav 5.7 -2             1   237 MB/s  5947 MB/s   203542315  17.84 /tmp/linux-5.15.180.tar
-libdeflate 1.24 -1      1   532 MB/s  2402 MB/s   226811615  19.88 /tmp/linux-5.15.180.tar
-libdeflate 1.24 -3      1   373 MB/s  2600 MB/s   213012469  18.67 /tmp/linux-5.15.180.tar
-libdeflate 1.24 -6      1   228 MB/s  2592 MB/s   198677866  17.42 /tmp/linux-5.15.180.tar
-lizard 2.1 -19          1  7.14 MB/s  4088 MB/s   232900378  20.42 /tmp/linux-5.15.180.tar
-lizard 2.1 -29          1  4.01 MB/s  3963 MB/s   182942618  16.04 /tmp/linux-5.15.180.tar
-lizard 2.1 -39          1  6.95 MB/s  3331 MB/s   207334135  18.17 /tmp/linux-5.15.180.tar
-lizard 2.1 -47          1  15.1 MB/s  3003 MB/s   176830917  15.50 /tmp/linux-5.15.180.tar
-zlib-ng 2.2.5 -1        1   516 MB/s  1087 MB/s   307482898  26.95 /tmp/linux-5.15.180.tar
-zlib-ng 2.2.5 -4        1   231 MB/s  1226 MB/s   208093586  18.24 /tmp/linux-5.15.180.tar
-zlib-ng 2.2.5 -9        1  77.2 MB/s  1270 MB/s   196188695  17.20 /tmp/linux-5.15.180.tar
+kanzi 2.5.0 -1         16  5217 MB/s 12305 MB/s   232005856  20.34 /tmp/linux-5.15.180.tar
+kanzi 2.5.0 -2         16  5606 MB/s 12169 MB/s   193120887  16.93 /tmp/linux-5.15.180.tar
+kanzi 2.5.0 -3         16  2632 MB/s  5667 MB/s   171775295  15.06 /tmp/linux-5.15.180.tar
+kanzi 2.5.0 -4         16  1671 MB/s  2805 MB/s   157970397  13.85 /tmp/linux-5.15.180.tar
+kanzi 2.5.0 -5         16   668 MB/s  1297 MB/s   153893651  13.49 /tmp/linux-5.15.180.tar
+kanzi 2.5.0 -6         16   370 MB/s   757 MB/s   131398785  11.52 /tmp/linux-5.15.180.tar
+kanzi 2.5.0 -7         16   275 MB/s   470 MB/s   127293745  11.16 /tmp/linux-5.15.180.tar
+kanzi 2.5.0 -8         16  93.0 MB/s  91.9 MB/s    98773050   8.66 /tmp/linux-5.15.180.tar
+kanzi 2.5.0 -9         16  52.0 MB/s  51.4 MB/s    93452155   8.19 /tmp/linux-5.15.180.tar
+zstd 1.5.7 -1          16 10068 MB/s  3321 MB/s   208218344  18.25 /tmp/linux-5.15.180.tar
+zstd 1.5.7 -6          16  2693 MB/s  3279 MB/s   161697552  14.17 /tmp/linux-5.15.180.tar
+zstd 1.5.7 -12         16   576 MB/s  3482 MB/s   150028771  13.15 /tmp/linux-5.15.180.tar
+zstd 1.5.7 -22         16  5.56 MB/s  2628 MB/s   123959369  10.87 /tmp/linux-5.15.180.tar
+brotli 1.2.0 -1         1   628 MB/s  1053 MB/s   221370882  19.40 /tmp/linux-5.15.180.tar
+brotli 1.2.0 -3         1   314 MB/s  1265 MB/s   184491823  16.17 /tmp/linux-5.15.180.tar
+brotli 1.2.0 -6         1   138 MB/s  1423 MB/s   150667528  13.21 /tmp/linux-5.15.180.tar
+brotli 1.2.0 -9         1  41.7 MB/s  1474 MB/s   144172955  12.64 /tmp/linux-5.15.180.tar
+lzav 5.7 -1             1   973 MB/s  5662 MB/s   248960798  21.82 /tmp/linux-5.15.180.tar
+lzav 5.7 -2             1   235 MB/s  5885 MB/s   203542315  17.84 /tmp/linux-5.15.180.tar
+libdeflate 1.24 -1      1   533 MB/s  2407 MB/s   226811615  19.88 /tmp/linux-5.15.180.tar
+libdeflate 1.24 -3      1   372 MB/s  2607 MB/s   213012469  18.67 /tmp/linux-5.15.180.tar
+libdeflate 1.24 -6      1   228 MB/s  2597 MB/s   198677866  17.42 /tmp/linux-5.15.180.tar
+lizard 2.1 -19          1  7.13 MB/s  4084 MB/s   232900378  20.42 /tmp/linux-5.15.180.tar
+lizard 2.1 -29          1  4.06 MB/s  3985 MB/s   182942618  16.04 /tmp/linux-5.15.180.tar
+lizard 2.1 -39          1  6.94 MB/s  3330 MB/s   207334135  18.17 /tmp/linux-5.15.180.tar
+lizard 2.1 -47          1  15.2 MB/s  3000 MB/s   176830917  15.50 /tmp/linux-5.15.180.tar
+zlib-ng 2.2.5 -1        1   515 MB/s  1088 MB/s   307482898  26.95 /tmp/linux-5.15.180.tar
+zlib-ng 2.2.5 -4        1   233 MB/s  1219 MB/s   208093586  18.24 /tmp/linux-5.15.180.tar
+zlib-ng 2.2.5 -9        1  77.9 MB/s  1266 MB/s   196188695  17.20 /tmp/linux-5.15.180.tar
+xz 5.8.1 -1            16   805 MB/s   370 MB/s   163751920  14.35 /tmp/linux-5.15.180.tar
+xz 5.8.1 -5            16  91.8 MB/s   456 MB/s   132485824  11.61 /tmp/linux-5.15.180.tar
+xz 5.8.1 -9            16  18.5 MB/s   475 MB/s   122500388  10.74 /tmp/linux-5.15.180.tar
+
 
 
 Compressor name I_Threads Compress. Decompress. Compr. size  Ratio Filename
