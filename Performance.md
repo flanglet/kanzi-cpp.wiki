@@ -210,10 +210,6 @@ xz 5.8.1 -9            16  18.5 MB/s   475 MB/s   122500388  10.74 /tmp/linux-5.
 
 
 Compressor name I_Threads Compress. Decompress. Compr. size  Ratio Filename
-kanzi 2.4.0 -1         16  1427 MB/s  7250 MB/s    80245852  37.86 /tmp/silesia.tar
-kanzi 2.4.0 -2         16  2828 MB/s  6205 MB/s    68860095  32.49 /tmp/silesia.tar
-kanzi 2.4.0 -3         16  1124 MB/s  3554 MB/s    64266932  30.32 /tmp/silesia.tar
-kanzi 2.4.0 -4         16   853 MB/s  1875 MB/s    61131550  28.84 /tmp/silesia.tar
 kanzi 2.5.0 -1         16  2825 MB/s 10381 MB/s    79331047  37.43 /tmp/silesia.tar
 kanzi 2.5.0 -2         16  3545 MB/s  9755 MB/s    68616617  32.37 /tmp/silesia.tar
 kanzi 2.5.0 -3         16  1915 MB/s  5185 MB/s    63966790  30.18 /tmp/silesia.tar
