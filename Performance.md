@@ -1,6 +1,6 @@
 Kanzi 2.4.0
 
-AMD Risen 9950X on Ubuntu 25.10
+AMD Ryzen 9950X on Ubuntu 25.10
 
 using Lzbench 2.2.1 @d1c833f (https://github.com/inikep/lzbench).
 
