@@ -189,9 +189,16 @@ Yes, the bitstream version is part of the bitstream header and is used during de
 
 This guarantee only applies to releases (and it may exceptionally be broken if necessary to fix a faulty behavior in old releases). Users can expect incompatibilities or breakage due to bitstream changes in between releases. Therefore, it is recommended to use releases only as a general rule, and git snapshots should be restricted to tests.
 
-== Does kanzi keep file metadata (permissions, dates) ==
+== Does kanzi keep file metadata (permissions, dates) ? ==
 
 No, kanzi is a lossless data compressor, not an archiver.
+
+
+== Are there bindings for other languages ? ==
+
+There are native implementations of kanzi in java and Go.
+
+Python bindings are available in the api folder.
 
 
 
