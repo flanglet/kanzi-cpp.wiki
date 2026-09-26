@@ -127,7 +127,6 @@ zxc 0.14.1 -7           1  32.2 MB/s  3938 MB/s    86476338  63.43 /tmp/polaroid
 
 
 Compressor name I_Threads Compress. Decompress. Compr. size  Ratio Filename
-Compressor name I_Threads Compress. Decompress. Compr. size  Ratio Filename
 kanzi 2.6.0 -1         16  4233 MB/s  3531 MB/s    19549914  98.73 /tmp/Chopin.wav
 kanzi 2.6.0 -2         16  2040 MB/s  2985 MB/s    16712826  84.41 /tmp/Chopin.wav
 kanzi 2.6.0 -3         16  1113 MB/s  2209 MB/s    11661764  58.90 /tmp/Chopin.wav
